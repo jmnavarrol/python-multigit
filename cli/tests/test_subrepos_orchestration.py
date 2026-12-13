@@ -1,10 +1,19 @@
 import errno
+from contextlib import redirect_stdout
+from io import StringIO
 import os
 import shutil
 import unittest
 from unittest.mock import patch
 
-from git_scaffold import build_test_remotes, create_seeded_bare_remote, write_subrepos_file
+from git import Repo
+from git_scaffold import (
+    build_test_remotes,
+    create_seeded_bare_remote,
+    push_files_to_bare_remote,
+    write_subrepos_file,
+)
+from multigit_cli import __main__ as cli_main
 from multigit_cli.subrepos_orchestration import Subrepos, SubreposOrchestrationError
 
 
@@ -106,6 +115,118 @@ class TestSubreposOrchestration(unittest.TestCase):
             ],
         )
         self.assertEqual([entry['status'] for entry in result], ['CLONED', 'CLONED'])
+
+    def test_process_discovers_deeply_nested_subrepos_files(self):
+        intermediate_remote = os.path.join(
+            self.scenarios_path, '_remotes', 'deep-intermediate.git'
+        )
+        parent_remote = os.path.join(self.scenarios_path, '_remotes', 'deep-parent.git')
+        intermediate_subrepos = (
+            "---\nsubrepos:\n"
+            f"- path: 'deep-child'\n  repo: '{self.remotes['empty_repo']}'\n"
+        )
+        parent_subrepos = (
+            "---\nsubrepos:\n"
+            f"- path: 'intermediate'\n  repo: '{intermediate_remote}'\n"
+        )
+        create_seeded_bare_remote(
+            remote_path=intermediate_remote,
+            default_branch='main',
+            extra_branches=[],
+            extra_files={'subrepos': intermediate_subrepos},
+        )
+        create_seeded_bare_remote(
+            remote_path=parent_remote,
+            default_branch='main',
+            extra_branches=[],
+            extra_files={'subrepos': parent_subrepos},
+        )
+        nested_base_path = os.path.join(self.scenarios_path, 'deep-nested')
+        write_subrepos_file(
+            os.path.join(nested_base_path, 'subrepos'),
+            [{'path': 'parent', 'repo': parent_remote}],
+        )
+
+        result = self.subrepos.process(base_path=nested_base_path, report_only=False)
+
+        self.assertEqual(
+            [entry['path'] for entry in result],
+            [
+                os.path.realpath(os.path.join(nested_base_path, 'parent')),
+                os.path.realpath(os.path.join(nested_base_path, 'parent', 'intermediate')),
+                os.path.realpath(
+                    os.path.join(nested_base_path, 'parent', 'intermediate', 'deep-child')
+                ),
+            ],
+        )
+        self.assertEqual(
+            [entry['status'] for entry in result],
+            ['CLONED', 'CLONED', 'CLONED'],
+        )
+
+    def test_process_discovers_subrepos_added_by_parent_update(self):
+        parent_remote = os.path.join(self.scenarios_path, '_remotes', 'updated-parent.git')
+        create_seeded_bare_remote(
+            remote_path=parent_remote,
+            default_branch='main',
+            extra_branches=[],
+        )
+        nested_base_path = os.path.join(self.scenarios_path, 'updated-parent')
+        write_subrepos_file(
+            os.path.join(nested_base_path, 'subrepos'),
+            [{'path': 'parent', 'repo': parent_remote}],
+        )
+
+        initial_result = self.subrepos.process(
+            base_path=nested_base_path,
+            report_only=False,
+        )
+        self.assertEqual([entry['status'] for entry in initial_result], ['CLONED'])
+
+        nested_subrepos = (
+            "---\nsubrepos:\n"
+            f"- path: 'new-child'\n  repo: '{self.remotes['empty_repo']}'\n"
+        )
+        push_files_to_bare_remote(parent_remote, {'subrepos': nested_subrepos})
+
+        result = self.subrepos.process(base_path=nested_base_path, report_only=False)
+
+        self.assertEqual(
+            [entry['path'] for entry in result],
+            [
+                os.path.realpath(os.path.join(nested_base_path, 'parent')),
+                os.path.realpath(os.path.join(nested_base_path, 'parent', 'new-child')),
+            ],
+        )
+        self.assertEqual([entry['status'] for entry in result], ['UPDATED', 'CLONED'])
+
+    def test_process_updates_self_target_resolved_from_relative_path(self):
+        self_target_remote = os.path.join(self.scenarios_path, '_remotes', 'self-target.git')
+        subrepos_contents = (
+            "---\nsubrepos:\n"
+            f"- path: 'subdir/..'\n  repo: '{self_target_remote}'\n"
+        )
+        create_seeded_bare_remote(
+            remote_path=self_target_remote,
+            default_branch='main',
+            extra_branches=[],
+            extra_files={'subrepos': subrepos_contents},
+        )
+        managed_path = os.path.join(self.scenarios_path, 'self-target')
+        Repo.clone_from(self_target_remote, managed_path)
+        push_files_to_bare_remote(
+            self_target_remote,
+            {'remote-update.txt': 'updated\n'},
+        )
+
+        output = StringIO()
+        with patch('multigit_cli.__main__.os.getcwd', return_value=managed_path):
+            with redirect_stdout(output):
+                exit_code = cli_main.main(['--run'])
+
+        self.assertEqual(exit_code, 0)
+        self.assertIn('updated from', output.getvalue())
+        self.assertTrue(os.path.isfile(os.path.join(managed_path, 'remote-update.txt')))
 
     def test_process_materializes_all_results_before_return(self):
         processed_paths = []

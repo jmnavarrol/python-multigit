@@ -71,6 +71,18 @@ def create_seeded_bare_remote(remote_path, default_branch, extra_branches, extra
         shutil.rmtree(work_path)
 
 
+def push_files_to_bare_remote(remote_path, files):
+    work_path = tempfile.mkdtemp(prefix='multigit-update-')
+    try:
+        work_repo = Repo.clone_from(remote_path, work_path)
+        _configure_repo_identity(work_repo)
+        for filename, content in files.items():
+            _commit_file(work_repo, filename, content, f'Update {filename}')
+        work_repo.git.push('origin', work_repo.active_branch.name)
+    finally:
+        shutil.rmtree(work_path)
+
+
 def build_test_remotes(remotes_root):
     os.makedirs(remotes_root, exist_ok=True)
     remotes = {

@@ -6,7 +6,11 @@ import tempfile
 import unittest
 from unittest.mock import patch
 
-from git_scaffold import create_seeded_bare_remote, write_subrepos_file
+from git_scaffold import (
+    create_seeded_bare_remote,
+    push_files_to_bare_remote,
+    write_subrepos_file,
+)
 from multigit_cli import __main__ as cli_main
 
 
@@ -133,6 +137,44 @@ class TestCliOfflineAcceptance(unittest.TestCase):
             result = self._run_multigit('--run', cwd=temp_dir)
             self.assertEqual(result.returncode, 0)
             self.assertTrue(os.path.isdir(os.path.join(temp_dir, 'child-repo')))
+
+    def test_run_discovers_subrepos_added_by_parent_update(self):
+        with tempfile.TemporaryDirectory(prefix='multigit-acceptance-') as temp_dir:
+            parent_remote = os.path.join(temp_dir, 'remotes', 'parent.git')
+            child_remote = os.path.join(temp_dir, 'remotes', 'child.git')
+            create_seeded_bare_remote(
+                parent_remote,
+                default_branch='main',
+                extra_branches=[],
+            )
+            create_seeded_bare_remote(
+                child_remote,
+                default_branch='main',
+                extra_branches=[],
+            )
+            write_subrepos_file(
+                os.path.join(temp_dir, 'subrepos'),
+                [{'path': 'parent', 'repo': parent_remote}],
+            )
+
+            initial_result = self._run_multigit('--run', cwd=temp_dir)
+            self.assertEqual(initial_result.returncode, 0)
+            self.assertTrue(os.path.isdir(os.path.join(temp_dir, 'parent')))
+
+            nested_subrepos = (
+                "---\nsubrepos:\n"
+                f"- path: 'new-child'\n  repo: '{child_remote}'\n"
+            )
+            push_files_to_bare_remote(parent_remote, {'subrepos': nested_subrepos})
+
+            result = self._run_multigit('--run', cwd=temp_dir)
+
+            self.assertEqual(result.returncode, 0)
+            self.assertIn('updated from', result.stdout)
+            self.assertIn(os.path.join(temp_dir, 'parent', 'new-child'), result.stdout)
+            self.assertTrue(
+                os.path.isdir(os.path.join(temp_dir, 'parent', 'new-child'))
+            )
 
 
 if __name__ == '__main__':

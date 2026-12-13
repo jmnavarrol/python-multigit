@@ -12,6 +12,7 @@
 * `multigit-lib 0.0.2.dev4`: library surface narrowed to per-repository Git operations; CLI owns configuration parsing and recursive workflow. Published to TestPyPI.
 * `multigit 0.12.0.dev6`: CLI-owned configuration/orchestration release depending on `multigit-lib>=0.0.2.dev4,<1`. Published to TestPyPI.
 * Dev6 retired the root Python distribution and removed repository-root `src/`; the root Makefile now orchestrates components only.
+* `0.12.0.dev7`: added offline regression tests for recursive subrepos discovery and self-update behavior.
 
 ## 0.11.9 (2026-MAY-31)
 * Differences from [previous tag](/../../compare/v0.11.8…v0.11.9).
