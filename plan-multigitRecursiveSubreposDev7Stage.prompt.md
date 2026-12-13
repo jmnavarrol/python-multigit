@@ -1,5 +1,5 @@
 # Dev7 Stage Plan: Recursive Subrepos Discovery
-**Overall status:** Stage 2 finished; Stage 3 waiting for user review.
+**Overall status:** Dev7 stage finished.
 
 ## Objective
 Keep the [CLI/lib split](python-multigit-diseno-final.md) as the main project goal and limit this stage to checking the CLI's recursive discovery behavior: are deeper `subrepos` files found and processed, and are new nested configs exposed by updating a parent detected and added to the processing queue? Make only the smallest behavior changes needed to correct a demonstrated discovery or queueing defect.
@@ -83,14 +83,14 @@ The focused orchestration suite passed all 11 tests. Post-update discovery, deep
 <sub>[back to top](plan-multigitRecursiveSubreposDev7Stage.prompt.md).</sub>
 
 ## Stage 3: Acceptance and Closeout
-**Status:** Waiting for user review; offline test gates pass.
+**Status:** Finished; accepted by the user.
 
 1. Run the focused orchestration tests and `make -C cli test`; keep tests offline.
 2. Run root `make test` if the focused change passes, to verify the split repository's required test gate.
 3. Run the relevant CLI acceptance checks for recursive `--run` behavior. Broader build/docs checks are needed only if the change affects those deliverables.
 4. Confirm the test suite's `cli/tests/scenarios` cleanup target is absent or disposable before running, because test teardown recursively removes it.
 5. Before declaring the stage complete, inspect `#gitChanges` and the worktree status against the Stage 1 baseline. Confirm the changes are limited to approved stage work: CLI version/changelog updates, regression tests, the minimal CLI fix, stage-plan status updates, and documentation changes if needed. Identify unrelated or pre-existing changes without modifying them. Verify documentation remains consistent with the behavior if behavior changed.
-6. Report the behavior proven, any minimal fix, and incidental findings separately. Do not publish either distribution. When acceptance is complete, change this stage's status to `Waiting for user review` and stop. After positive review, mark Stage 3 `Finished` and stop the Dev7 stage.
+6. Report the behavior proven, any minimal fix, and incidental findings separately. Do not publish either distribution. The user accepted Stage 3; Dev7 is complete.
 
 Stage 3 evidence (2026-12-13):
 - Focused orchestration tests: 11 passed.
