@@ -10,7 +10,7 @@ init(autoreset=True)
 
 
 def print_orchestration_error(error, subrepos_filename):
-    """Render orchestration errors with legacy-compatible CLI semantics."""
+    """Render orchestration errors with CLI-compatible semantics."""
     if getattr(error, 'errno', errno.EINVAL) == errno.ENOENT:
         print(Fore.RED + Style.BRIGHT + "ERROR: Couldn't find any '%s' file... exiting." % subrepos_filename)
     else:

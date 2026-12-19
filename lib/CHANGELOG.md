@@ -1,5 +1,11 @@
 # CHANGELOG
 
+## 1.0.0.dev2 (2026-DEC-19 Dev9 TestPyPI release)
+* Removed the remaining process-level script execution residue from `Gitrepo`; the library now exposes only reusable repository operations and public package metadata.
+* Finalized and published the Dev9 library release for the `1.0.0.dev2` prerelease line.
+* Dev9 acceptance passed library tests, builds, Sphinx HTML/link-check, and library-only disposable installation.
+* Published to TestPyPI: https://test.pypi.org/project/multigit-lib/1.0.0.dev2/
+
 ## 1.0.0.dev1 (2026-DEC-19 Dev8 TestPyPI release)
 * Prepared the stable 1.x release line while retaining the `multigit_lib` public import namespace.
 * The Dev8 CLI release requires `multigit-lib>=1.0.0.dev1,<2`.

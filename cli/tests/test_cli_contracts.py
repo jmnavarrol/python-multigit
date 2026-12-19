@@ -15,7 +15,7 @@ class TestCliPackageContracts(unittest.TestCase):
     def test_cli_package_exposes_version(self):
         module = importlib.import_module('multigit_cli')
         self.assertTrue(hasattr(module, '__version__'))
-        self.assertEqual(module.__version__, '0.12.0.dev8')
+        self.assertEqual(module.__version__, '0.12.0.dev9')
 
     def test_cli_requires_current_library_prerelease(self):
         pyproject = Path(__file__).resolve().parents[1] / 'pyproject.toml'
@@ -28,7 +28,7 @@ class TestCliPackageContracts(unittest.TestCase):
 
         requirement = Requirement(match.group(1))
         current_version = Version(multigit_lib.__version__)
-        expected_version = Version('1.0.0.dev1')
+        expected_version = Version('1.0.0.dev2')
         self.assertEqual(current_version, expected_version)
         self.assertEqual(
             {
@@ -80,6 +80,17 @@ class TestCliPackageContracts(unittest.TestCase):
         rendered = output.getvalue()
         self.assertIn('requested branch:', rendered)
         self.assertIn("'python-example'", rendered)
+
+    def test_makefile_declares_concrete_build_outputs(self):
+        makefile = (
+            Path(__file__).resolve().parents[1] / 'Makefile'
+        ).read_text(encoding='utf-8')
+
+        self.assertIn('build: test doc $(SDIST_FILE) $(WHEEL_FILE)', makefile)
+        self.assertIn('SDIST_FILE = $(DIST_DIR)/multigit-$(VERSION).tar.gz', makefile)
+        self.assertIn('WHEEL_FILE = $(DIST_DIR)/multigit-$(VERSION)-py3-none-any.whl', makefile)
+        self.assertIn('$(SDIST_FILE): $(BUILD_INPUTS)', makefile)
+        self.assertIn('$(WHEEL_FILE): $(BUILD_INPUTS)', makefile)
 
 
 if __name__ == '__main__':

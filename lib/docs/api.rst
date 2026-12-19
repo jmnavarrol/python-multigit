@@ -17,4 +17,4 @@ Gitrepo module
    :members:
    :undoc-members:
 
-The public library API is limited to per-repository Git operations. File discovery, YAML parsing, and recursive CLI workflows are documented in the CLI component.
+The public library API is limited to per-repository Git operations.

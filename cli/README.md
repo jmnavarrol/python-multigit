@@ -6,6 +6,7 @@ workflow, output rendering, and command exit codes. It uses the separately
 installed `multigit-lib` distribution (import package `multigit_lib`) for
 per-repository Git operations.
 
-The current release version is `multigit==0.12.0.dev8`, with the CLI
-dependency contract `multigit-lib>=1.0.0.dev1,<2`. It is published to
-TestPyPI: https://test.pypi.org/project/multigit/0.12.0.dev8/
+The current source and latest published TestPyPI version is
+`multigit==0.12.0.dev9`, with the CLI dependency contract
+`multigit-lib>=1.0.0.dev2,<2`:
+https://test.pypi.org/project/multigit/0.12.0.dev9/

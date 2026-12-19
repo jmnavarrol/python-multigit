@@ -7,7 +7,7 @@ from .cli_rendering import print_missing_subrepos_context, print_orchestration_e
 
 
 def exit_from_orchestration_error(error, base_path, subrepos_filename):
-    """Translate orchestration errors to legacy CLI output and exit codes."""
+    """Translate orchestration errors to CLI output and exit codes."""
     exit_code = getattr(error, 'errno', errno.EINVAL)
     if exit_code == errno.ENOENT:
         print_missing_subrepos_context(base_path, subrepos_filename)

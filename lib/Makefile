@@ -14,7 +14,7 @@ DOC_FILES = $(shell find $(SPHINXDIR) -type f \( -name '*.rst' -o -name '*.py' -
 DOC_INDEX = $(SPHINX_OUTPUT)/html/index.html
 SDIST_FILE = $(DIST_DIR)/multigit_lib-$(VERSION).tar.gz
 WHEEL_FILE = $(DIST_DIR)/multigit_lib-$(VERSION)-py3-none-any.whl
-BUILD_INPUTS = $(PYPROJECT_FILE) $(README_FILE) $(PYTHON_FILES)
+BUILD_INPUTS = $(PYPROJECT_FILE) $(README_FILE) $(PYTHON_FILES) $(TEST_FILES)
 DOC_INPUTS = $(DOC_FILES) $(PYTHON_FILES)
 UPLOADER = python3 -m twine upload
 

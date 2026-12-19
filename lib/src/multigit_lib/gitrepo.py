@@ -1,7 +1,6 @@
 # -*- coding: utf-8 -*-
 
 # Import stuff
-import sys
 from git import Repo, exc as git_exception
 
 
@@ -237,9 +236,3 @@ class Gitrepo(object):
 			
 		return repostatus
 	
-	
-if __name__ == '__main__':
-	# execute only if run as a script
-	sys.exit(
-		main()
-	)

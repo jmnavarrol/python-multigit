@@ -78,7 +78,8 @@ Publication/documentation:
 - CLI distribution: `multigit`; imports as `multigit_cli` and requires Python `>=3.8`.
 - The CLI owns YAML parsing and recursive workflows. The library owns per-repository Git operations.
 - Runtime dependencies are declared independently in each component's `pyproject.toml`.
-- The CLI's library lower bound must match the latest `multigit-lib` development version (currently `>=1.0.0.dev1,<2`); move to `>=1.0,<2` only when stable `1.0.0` is available from the target index.
+- The CLI's library lower bound must match the latest `multigit-lib` development version (currently `>=1.0.0.dev2,<2`); move to `>=1.0,<2` only when stable `1.0.0` is available from the target index.
+- Dev9 source versions are published on TestPyPI: `multigit-lib==1.0.0.dev2` and `multigit==0.12.0.dev9`.
 - Keep current local source versions distinct from published index versions in documentation and changelogs.
 - Installed script:
   - `multigit = multigit_cli.__main__:main`
@@ -165,7 +166,7 @@ Reading results:
 
 ## 9. Maintenance Notes for Technical Backlog
 
-- There is guard code `if __name__ == '__main__'` in some non-CLI modules that references an undefined `main()`; it usually does not affect library use, but it should be cleaned up in the future.
+- No library module should provide CLI process termination or command entry behavior.
 - Keep the "offline by default" principle explicit in any new test added to `make test`.
 - If new scenarios are added, reuse `git_scaffold.py` before introducing mocks or external dependencies.
 - Verify and constrain the real scope of `clean` when used in environments with relevant adjacent folders.

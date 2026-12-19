@@ -2,6 +2,19 @@ SHELL := /bin/bash
 
 PYTHON ?= python3
 UPLOADER = python3 -m twine upload
+PYPROJECT_FILE = pyproject.toml
+README_FILE = README.md
+PYTHON_FILES = $(shell find src -type f -name '*.py')
+TEST_FILES = $(shell find tests -type f -name '*.py')
+DOC_FILES = $(shell find docs -type f \( -name '*.rst' -o -name '*.py' -o -name 'Makefile' \))
+VERSION = $(shell sed -nE 's/^__version__ = "([^"]+)"/\1/p' src/multigit_cli/__init__.py)
+DIST_DIR = dist
+DOC_OUTPUT = $(CURDIR)/docs/build/sphinx-doc
+DOC_INDEX = $(DOC_OUTPUT)/html/index.html
+SDIST_FILE = $(DIST_DIR)/multigit-$(VERSION).tar.gz
+WHEEL_FILE = $(DIST_DIR)/multigit-$(VERSION)-py3-none-any.whl
+BUILD_INPUTS = $(PYPROJECT_FILE) $(README_FILE) $(PYTHON_FILES) $(TEST_FILES)
+DOC_INPUTS = $(DOC_FILES) $(PYTHON_FILES)
 
 # Style table
 export C_BOLD := \033[1m
@@ -25,12 +38,19 @@ targets:
 test:
 	PYTHONPATH=src $(PYTHON) -m unittest discover -s tests -p 'test_*.py' -v
 
-build: test doc
-	$(PYTHON) -m hatchling build
+build: test doc $(SDIST_FILE) $(WHEEL_FILE)
 
-doc:
-	sphinx-build -b html docs docs/build/sphinx-doc/html
-	sphinx-build -b linkcheck docs docs/build/sphinx-doc/linkcheck
+$(SDIST_FILE): $(BUILD_INPUTS)
+	$(PYTHON) -m hatchling build --target sdist
+
+$(WHEEL_FILE): $(BUILD_INPUTS)
+	$(PYTHON) -m hatchling build --target wheel
+
+doc: $(DOC_INDEX)
+
+$(DOC_INDEX): $(DOC_INPUTS)
+	sphinx-build -b html docs $(DOC_OUTPUT)/html
+	sphinx-build -b linkcheck docs $(DOC_OUTPUT)/linkcheck
 
 upload-tmp: build
 	$(UPLOADER) --repository testpypi dist/*

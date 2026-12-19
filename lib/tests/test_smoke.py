@@ -1,6 +1,7 @@
 import unittest
 import re
 import importlib
+from pathlib import Path
 
 import multigit_lib
 
@@ -12,7 +13,7 @@ class TestMultigitLibSmoke(unittest.TestCase):
     def test_version(self):
         version = multigit_lib.__version__
         self.assertIsInstance(version, str)
-        self.assertEqual(version, "1.0.0.dev1")
+        self.assertEqual(version, "1.0.0.dev2")
         self.assertNotEqual(version.strip(), "")
         self.assertRegex(
             version,
@@ -31,6 +32,25 @@ class TestMultigitLibSmoke(unittest.TestCase):
         self.assertFalse(hasattr(multigit_lib, 'SubrepofileError'))
         with self.assertRaises(ModuleNotFoundError):
             importlib.import_module('multigit_lib.subrepos_orchestration')
+
+    def test_library_source_has_no_cli_process_boundary(self):
+        library_root = Path(__file__).resolve().parents[1] / 'src' / 'multigit_lib'
+
+        for source_file in library_root.glob('*.py'):
+            source = source_file.read_text(encoding='utf-8')
+            self.assertNotIn('sys.exit(', source)
+            self.assertNotIn('import argparse', source)
+            self.assertNotIn('import yaml', source)
+
+    def test_makefile_declares_component_test_and_build_gates(self):
+        makefile = (
+            Path(__file__).resolve().parents[1] / 'Makefile'
+        ).read_text(encoding='utf-8')
+
+        self.assertIn('build: test doc $(SDIST_FILE) $(WHEEL_FILE)', makefile)
+        self.assertIn('$(SDIST_FILE): $(BUILD_INPUTS)', makefile)
+        self.assertIn('$(WHEEL_FILE): $(BUILD_INPUTS)', makefile)
+        self.assertIn('BUILD_INPUTS = $(PYPROJECT_FILE) $(README_FILE) $(PYTHON_FILES) $(TEST_FILES)', makefile)
 
 
 if __name__ == "__main__":

@@ -20,7 +20,7 @@ The general idea is to offer a simple way of managing *"workspaces"* integrating
 ----
 
 ## usage<a name="usage"></a>
-The earlier single-distribution `multigit` release is available on PyPI, while the split development releases are available on TestPyPI. The CLI distribution is `multigit==0.12.0.dev8` (import package `multigit_cli`, command `multigit`); the reusable library is `multigit-lib==1.0.0.dev1` (import package `multigit_lib`). The CLI dependency contract is `multigit-lib>=1.0.0.dev1,<2`. See the [CLI component](./cli/README.md) and [library component](./lib/README.md) for current development guidance. Neither split distribution has been published to production PyPI.
+The earlier single-distribution `multigit` release is available on PyPI, while the split development releases are available on TestPyPI. The latest published split releases are `multigit==0.12.0.dev9` (import package `multigit_cli`, command `multigit`) and `multigit-lib==1.0.0.dev2` (import package `multigit_lib`). The CLI dependency contract is `multigit-lib>=1.0.0.dev2,<2`. See the [CLI component](./cli/README.md) and [library component](./lib/README.md) for current development guidance. Neither split distribution has been published to production PyPI.
 
 *multigit* expects a YAML file named **subrepos** in the current dir (see [example](./example/subrepos)).  Optionally, if there's no *subrepos* file in the current dir **and** the current directory is within a git sandbox, *multigit* will try to find a *subrepos* file at the git sandbox's root.
 
@@ -137,10 +137,10 @@ The component Makefiles provide TestPyPI upload targets through *twine*. Product
 
 Configure the `[testpypi]` entry in `~/.pypirc` before uploading a development release. A published version cannot be uploaded again, so bump the relevant component version before its next upload.
 
-Current split-development releases:
+Latest published split-development releases:
 
-* library: https://test.pypi.org/project/multigit-lib/1.0.0.dev1/
-* CLI: https://test.pypi.org/project/multigit/0.12.0.dev8/
+* library: https://test.pypi.org/project/multigit-lib/1.0.0.dev2/
+* CLI: https://test.pypi.org/project/multigit/0.12.0.dev9/
 
 <sub>[back to top](#top).</sub>
 

@@ -14,10 +14,10 @@ Package and dependency contract
 
 The CLI distribution is named ``multigit`` and imports as ``multigit_cli``;
 it provides the ``multigit`` command. The reusable library distribution is
-``multigit-lib`` and imports as ``multigit_lib``. The current release
-versions are ``multigit==0.12.0.dev8`` and ``multigit-lib==1.0.0.dev1``;
-both are published on TestPyPI. The CLI source metadata requires
-``multigit-lib>=1.0.0.dev1,<2`` through the installed library interface.
+``multigit-lib`` and imports as ``multigit_lib``. The current and latest
+published TestPyPI versions are ``multigit==0.12.0.dev9`` and
+``multigit-lib==1.0.0.dev2``. CLI metadata requires
+``multigit-lib>=1.0.0.dev2,<2`` through the installed library interface.
 
 Command entry point
 -------------------
