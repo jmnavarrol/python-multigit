@@ -96,6 +96,7 @@ The component workflows are owned by their local Makefiles:
 * `cd lib && make test`, `make build`, `make doc`, `make upload-tmp`
 * `cd cli && make test`, `make build`, `make doc`, `make upload-tmp`
 * root `make test`, `make build`, `make doc`, and `make clean` recursively coordinate both components
+* Dev10 will add root `make upload-tmp` with library-before-CLI ordering and TestPyPI pre-flight
 
 <sub>[back to top](#top).</sub>
 
@@ -124,7 +125,7 @@ You can browse the public project documentation online at https://jmnavarrol.git
 ### build<a name="build"></a>
 The root remains an orchestration surface, not a Python distribution:
 
-* root flow: `make test`, `make build`, `make doc`, `make clean`
+* root flow: `make test`, `make build`, `make doc`, `make clean`; Dev10 will add ordered `make upload-tmp`
 * library flow: `cd lib && make test`, `make build`, `make doc`, `make upload-tmp`
 * CLI flow: `cd cli && make test`, `make build`, `make doc`, `make upload-tmp`
 
@@ -133,7 +134,7 @@ Both distributions use [Hatchling](https://hatch.pypa.io), with independent meta
 <sub>[back to top](#top).</sub>
 
 ### publish<a name="publish"></a>
-The component Makefiles provide TestPyPI upload targets through *twine*. Production PyPI uploads remain blocked until the full design scope and split-completion gates are satisfied. The root Makefile does not orchestrate publishing.
+The component Makefiles provide TestPyPI upload targets through *twine*. Production PyPI uploads remain blocked until a future explicitly approved promotion stage. Dev10 will add root TestPyPI orchestration that uploads `multigit-lib` before `multigit` and pre-flights the library version on TestPyPI.
 
 Configure the `[testpypi]` entry in `~/.pypirc` before uploading a development release. A published version cannot be uploaded again, so bump the relevant component version before its next upload.
 

@@ -39,6 +39,10 @@ Local test scaffolding:
 - Test helpers are owned by `lib/tests` and `cli/tests`.
 
 ## 4) Constraints Agents Must Respect
+- Owner-owned artifacts: `TODO.md` and `localnotes.txt` are personal files,
+  not AI-maintained documentation. Never read, modify, reorder, summarize,
+  or add content to them unless the owner explicitly requests that exact file
+  or action.
 - Do not break CLI behavior (multigit --run, multigit --status, -V, -h).
 - Preserve compatibility with the subrepos YAML structure.
 - Do not introduce new test frameworks without clear necessity (current framework is unittest).
@@ -54,6 +58,8 @@ Local test scaffolding:
 - Do not run publication commands (TestPyPI/PyPI uploads) unless the user explicitly asks for that specific step.
 - When adding or editing Makefile targets, model real source-to-target dependencies (inputs and concrete outputs), not stamp-only shortcuts.
 - Component-level build targets should depend on test and doc targets so packaging happens only after quality gates pass.
+- For Dev10, root `upload-tmp` orchestration must publish the library before the CLI. Define `upload-tmp-lib`, `upload-tmp-cli: upload-tmp-lib`, and `upload-tmp: upload-tmp-cli`, and pre-flight TestPyPI availability of the exact library version before CLI upload.
+- Dev10 is ready but not started. Use `plan-finalTestPyPIReleaseInTheWildValidationDev10Stage.prompt.md` only after explicit authorization to start its stages.
 - Temporary artifacts policy: prefer paths already ignored by Git (for example build/ or subpaths under it) for one-off scripts, logs, and generated evidence.
 - If a repository-root temporary directory is needed for tooling compatibility, it must be explicitly gitignored before use.
 

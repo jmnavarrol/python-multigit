@@ -80,6 +80,8 @@ Publication/documentation:
 - Runtime dependencies are declared independently in each component's `pyproject.toml`.
 - The CLI's library lower bound must match the latest `multigit-lib` development version (currently `>=1.0.0.dev2,<2`); move to `>=1.0,<2` only when stable `1.0.0` is available from the target index.
 - Dev9 source versions are published on TestPyPI: `multigit-lib==1.0.0.dev2` and `multigit==0.12.0.dev9`.
+- Dev10 is ready but not started. Its stage plan is `plan-finalTestPyPIReleaseInTheWildValidationDev10Stage.prompt.md`.
+- When Dev10 starts, root `upload-tmp` must depend on library-first success: `upload-tmp-cli: upload-tmp-lib`; the CLI upload path must pre-flight the exact library version on TestPyPI before Twine runs.
 - Keep current local source versions distinct from published index versions in documentation and changelogs.
 - Installed script:
   - `multigit = multigit_cli.__main__:main`
@@ -144,6 +146,9 @@ Reading results:
 
 ## 7. Recommended Conventions for AI Agents
 
+- Treat `TODO.md` and `localnotes.txt` as owner-owned personal artifacts.
+- Do not read, modify, reorder, summarize, or add content to them unless the
+  owner explicitly requests that exact file or action.
 - Prioritize minimal, localized changes.
 - Preserve status names and observable behavior unless explicitly requested.
 - Avoid style refactors mixed with functional changes.

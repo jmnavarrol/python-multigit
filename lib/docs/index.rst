@@ -55,4 +55,4 @@ Current Component Status
 * The repository component owns per-repository status/update operations, its tests, documentation, package metadata, and build artifacts.
 * The published package page is `multigit-lib 1.0.0.dev2 <https://test.pypi.org/project/multigit-lib/1.0.0.dev2/>`_.
 * Production PyPI publication remains blocked pending split-completion approval.
-* CI workflows are deferred until after production publication and the owner's manual post-release acceptance; local quality and installation checks gate the first split release.
+* CI workflow hardening is deferred to a later maintenance effort; local quality and installation checks remain the current release gates.

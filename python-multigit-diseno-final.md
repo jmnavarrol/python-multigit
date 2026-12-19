@@ -16,7 +16,7 @@ The latest TestPyPI releases are `multigit-lib==1.0.0.dev2` and `multigit==0.12.
 
 Dev9 implementation and acceptance are complete and closed after positive owner review. The source pair is `multigit-lib==1.0.0.dev2` and `multigit==0.12.0.dev9`, with CLI dependency `multigit-lib>=1.0.0.dev2,<2`. Both Dev9 artifacts were subsequently published to TestPyPI. No production PyPI or workflow change occurred.
 
-The Python library import remains `multigit_lib` as the final public namespace; no import rename is planned. The first stable library release remains a future gate. Component CI workflows and required branch-protection checks are intentionally deferred until after the final production-grade CLI/library split publication and the owner's manual post-release acceptance. Local builds, tests, documentation, and disposable-install checks are the release gates for that publication.
+The Python library import remains `multigit_lib` as the final public namespace; no import rename is planned. Dev10 is ready to start as a separately approved stage. It will finalize the TestPyPI-only library/CLI pair, add root `upload-tmp` orchestration that uploads the library before the CLI, coalesce public documentation, and stop at manual in-the-wild validation. Production PyPI and workflow/CI activation remain separate future decisions.
 
 Split the current single Python distribution into two independent distributions, kept in a single Git repository and still built with hatchling:
 
@@ -109,7 +109,7 @@ All implementation decisions for this split must satisfy the following constrain
 10. Publish gate policy: CLI publication is blocked unless the required `multigit-lib` version is already available in the target index.
 11. Test migration policy: legacy tests are explicitly migrated by responsibility (library vs CLI) before legacy deletions.
 12. Legacy retirement policy: command/code removals are allowed only after replacement coverage and zero-reference checks pass.
-13. CI policy: the first production-grade split release uses local quality and disposable-install gates; CI is not a precondition. After the owner manually accepts the published results, component CI lanes are established as mandatory gates for subsequent releases; the root smoke lane is optional and non-blocking.
+13. CI policy: CI is deferred outside the current deployment sequence. Local quality and disposable-install gates remain the release checks until a later maintenance effort explicitly introduces and activates component CI.
 14. Makefile dependency policy: component Makefile targets must declare real source-to-target dependencies with concrete outputs; build/package targets must depend on test and doc quality gates.
 15. Copy-first migration policy: during parity stages, code/tests/docs are copied into `lib/` and validated there; legacy sources remain in place until explicit retirement gates are met.
 16. Legacy releaseability policy: throughout parity stages, the current root/legacy distribution must remain buildable; production publication remains subject to policy 19, and final-PyPI Makefile targets are disabled during the transition to prevent accidental releases.
@@ -269,9 +269,10 @@ Clarification:
 
 ### CI ownership model
 
-1. The first production-grade split release is validated through local test/build/doc and disposable-install gates; CI is not a release precondition.
-2. Component CI lanes are established after production publication and the owner's manual post-release acceptance, and become mandatory gates for subsequent releases.
-3. Root smoke lane is optional and non-blocking.
+1. Dev10 and in-the-wild validation use local test/build/doc and disposable-install gates; CI is not a release precondition.
+2. Component CI and workflow activation are deferred to a later maintenance effort after production-promotion decisions and the stable baseline are established.
+3. CI is not an assured part of the current deployment sequence; a later stage must explicitly approve it.
+4. If activated later, the root smoke lane remains optional and non-blocking.
 
 ## Functional Design Requirements Preserved
 
@@ -316,6 +317,8 @@ The entries below summarize the completed stages across the split effort.
 The repository-root Python distribution and `src/` package are retired. The root is orchestration/governance only: `cli/` owns command behavior, YAML loading, recursive workflows, rendering, and exit codes; `lib/` owns normalized per-repository status/update operations.
 
 Dev9 is complete and closed after positive owner review. The latest TestPyPI releases are `multigit-lib==1.0.0.dev2` and `multigit==0.12.0.dev9`, with CLI dependency `multigit-lib>=1.0.0.dev2,<2`. Production PyPI publication and component CI remain deferred until the corresponding approved stages.
+
+Dev10 is ready but not started. Its stage plan is `plan-finalTestPyPIReleaseInTheWildValidationDev10Stage.prompt.md`. It will finalize and publish the final TestPyPI candidate pair, coalesce public-facing documentation, and stop before manual in-the-wild validation for owner confirmation.
 
 ### Development Stage Strategy
 
@@ -378,4 +381,5 @@ The library and CLI are already separate, independently packaged components in t
 
 1. **Resolved for Dev8:** select library `1.0.0.dev1` and CLI `0.12.0.dev8`, set the CLI floor to `multigit-lib>=1.0.0.dev1,<2`, and use stable `>=1.0,<2` only when `1.0.0` is available in the target index. The old `0.1.0` initial-version statement is superseded by the actual `0.0.2.dev4` published baseline. The final library import namespace remains `multigit_lib`; no rename or alias is planned.
 2. **Resolved for Dev5:** create the design-prescribed `cli/` component now; do not introduce a temporary root `src/multigit_cli` layout.
-3. **Resolved for Dev9:** use library `1.0.0.dev2`, CLI `0.12.0.dev9`, and CLI dependency `multigit-lib>=1.0.0.dev2,<2`. Bind the CLI to the latest library development version rather than retaining the older published floor. CI/workflows and publication remain out of scope.
+3. **Resolved for Dev9:** use library `1.0.0.dev2`, CLI `0.12.0.dev9`, and CLI dependency `multigit-lib>=1.0.0.dev2,<2`. Bind the CLI to the latest library development version rather than retaining the older published floor. CI/workflows and production publication remain out of scope.
+4. **Prepared for Dev10:** finalize and publish the final TestPyPI pair, add root library-first `upload-tmp` orchestration, coalesce public documentation, and stop at manual in-the-wild validation. No production upload or CI/workflow activation is authorized.
