@@ -109,12 +109,8 @@ class TestCliPackageContracts(unittest.TestCase):
         ).read_text(encoding='utf-8')
 
         self.assertIn('1.0.0.dev3', makefile)
-        self.assertIn('test.pypi.org/simple', makefile)
-        self.assertRegex(
-            makefile,
-            re.compile(r'-m pip download'),
-        )
-        self.assertIn('TESTPYPI_LIBRARY_SPEC = multigit-lib==$(TESTPYPI_LIBRARY_VERSION)', makefile)
+        self.assertIn('TESTPYPI_REPOSITORY ?= testpypi', makefile)
+        self.assertIn('tools/testpypi_preflight.py', makefile)
         self.assertRegex(
             makefile,
             re.compile(r'upload-tmp: build preflight-tmp'),

@@ -17,6 +17,7 @@ targets:
 	@echo -e "\t${C_BOLD}test:${C_NC} run lib and CLI offline suites."
 	@echo -e "\t${C_BOLD}build:${C_NC} build both components after their quality gates."
 	@echo -e "\t${C_BOLD}doc:${C_NC} build both component documentation sets."
+	@echo -e "\t${C_BOLD}upload-tmp:${C_NC} upload library, then CLI, to TestPyPI."
 	@echo -e "\t${C_BOLD}clean:${C_NC} clean root and component build artifacts."
 
 date:

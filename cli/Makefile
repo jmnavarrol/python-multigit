@@ -16,8 +16,7 @@ WHEEL_FILE = $(DIST_DIR)/multigit-$(VERSION)-py3-none-any.whl
 BUILD_INPUTS = $(PYPROJECT_FILE) $(README_FILE) $(PYTHON_FILES) $(TEST_FILES)
 DOC_INPUTS = $(DOC_FILES) $(PYTHON_FILES)
 TESTPYPI_LIBRARY_VERSION = 1.0.0.dev3
-TESTPYPI_LIBRARY_SPEC = multigit-lib==$(TESTPYPI_LIBRARY_VERSION)
-TESTPYPI_INDEX = https://test.pypi.org/simple/
+TESTPYPI_REPOSITORY ?= testpypi
 TESTPYPI_PREFLIGHT_DIR = $(CURDIR)/build/testpypi-preflight
 
 # Style table
@@ -57,15 +56,14 @@ $(DOC_INDEX): $(DOC_INPUTS)
 	sphinx-build -b linkcheck docs $(DOC_OUTPUT)/linkcheck
 
 preflight-tmp:
+	rm -rf $(TESTPYPI_PREFLIGHT_DIR)
 	mkdir -p $(TESTPYPI_PREFLIGHT_DIR)
-	$(PYTHON) -m pip download --disable-pip-version-check \
-		--dest $(TESTPYPI_PREFLIGHT_DIR) \
-		--only-binary=:all: \
-		--index-url $(TESTPYPI_INDEX) \
-		$(TESTPYPI_LIBRARY_SPEC)
+	$(PYTHON) tools/testpypi_preflight.py \
+		--profile $(TESTPYPI_REPOSITORY) \
+		--version $(TESTPYPI_LIBRARY_VERSION)
 
 upload-tmp: build preflight-tmp
-	$(UPLOADER) --repository testpypi dist/*
+	$(UPLOADER) --repository $(TESTPYPI_REPOSITORY) dist/*
 
 # upload: build
 # 	$(UPLOADER) --repository pypi dist/*

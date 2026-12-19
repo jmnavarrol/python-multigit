@@ -134,9 +134,9 @@ Both distributions use [Hatchling](https://hatch.pypa.io), with independent meta
 <sub>[back to top](#top).</sub>
 
 ### publish<a name="publish"></a>
-The component Makefiles provide TestPyPI upload targets through *twine*. Production PyPI uploads remain blocked until a future explicitly approved promotion stage. The owner-operated root target uploads `multigit-lib` before `multigit` and pre-flights the library version on TestPyPI.
+Provided Makefiles include publication targets to both testing and live PyPi services by means of twine. Make sure your ~/.pypi.rc file includes proper entries named [testpypi] and [pypi] respectively. Remember, also, that you can't publish the same version twice to these services, so make sure you udpate the package's version before attempting an upload.
 
-Configure the `[testpypi]` entry in `~/.pypirc` before uploading a development release. A published version cannot be uploaded again, so bump the relevant component version before its next upload.
+Twine conventionally uses `testpypi` and `pypi` as its repository profile names but you can configure its behaviour in case you need to publish to different registries, etc. See the [Twine documentation](https://twine.readthedocs.io/en/latest/) for further configuration and customization.
 
 Latest published split-development releases:
 

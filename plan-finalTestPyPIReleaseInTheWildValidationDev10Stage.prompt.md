@@ -213,9 +213,10 @@ Make execution.
 
 The CLI upload target must also pre-flight the target index before invoking
 Twine. It must verify that the exact library version selected by the CLI
-dependency metadata exists on TestPyPI and is resolvable as a package
-dependency. The CLI target must stop if that library artifact is absent or not
-yet resolvable.
+dependency metadata exists through the same named Twine profile used for upload.
+The supported conventional profiles are `testpypi` and `pypi`; profile resolution
+and configuration remain entirely Twine's responsibility. The CLI target must
+stop if that library artifact is absent or not yet visible.
 
 The library and CLI Make targets may retain component-local names such as
 `upload-tmp`; the root names above are the cross-component orchestration contract.
