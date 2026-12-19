@@ -43,7 +43,7 @@ Local test scaffolding:
 - Preserve compatibility with the subrepos YAML structure.
 - Do not introduce new test frameworks without clear necessity (current framework is unittest).
 - Do not change the semantics of relative configuration paths.
-- During the Dev8 prerelease line, keep the CLI's `multigit-lib` lower bound equal to the latest library development version and keep `<2`; use `>=1.0,<2` only once stable `1.0.0` is available in the target index.
+- Keep the CLI's `multigit-lib` lower bound equal to the latest library development version and keep `<2`; use `>=1.0,<2` only once stable `1.0.0` is available in the target index.
 - Distinguish local source versions from published TestPyPI/PyPI releases in current documentation; never describe a version as published before its upload is explicitly authorized and completed.
 - Avoid broad non-functional style-only rewrites.
 - Keep Sphinx documentation as part of the deliverable when a change requires it.

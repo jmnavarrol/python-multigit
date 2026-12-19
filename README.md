@@ -20,7 +20,7 @@ The general idea is to offer a simple way of managing *"workspaces"* integrating
 ----
 
 ## usage<a name="usage"></a>
-The earlier single-distribution `multigit` release is available on PyPI, but the current split development distributions are not yet published to production PyPI. The CLI distribution is `multigit` (import package `multigit_cli`, command `multigit`); the reusable library is `multigit-lib` (import package `multigit_lib`). See the [CLI component](./cli/README.md) and [library component](./lib/README.md) for current development guidance. `pip install multigit` installs the available PyPI release, not the unpublished Dev8 source version.
+The earlier single-distribution `multigit` release is available on PyPI, while the split development releases are available on TestPyPI. The CLI distribution is `multigit==0.12.0.dev8` (import package `multigit_cli`, command `multigit`); the reusable library is `multigit-lib==1.0.0.dev1` (import package `multigit_lib`). The CLI dependency contract is `multigit-lib>=1.0.0.dev1,<2`. See the [CLI component](./cli/README.md) and [library component](./lib/README.md) for current development guidance. Neither split distribution has been published to production PyPI.
 
 *multigit* expects a YAML file named **subrepos** in the current dir (see [example](./example/subrepos)).  Optionally, if there's no *subrepos* file in the current dir **and** the current directory is within a git sandbox, *multigit* will try to find a *subrepos* file at the git sandbox's root.
 
@@ -136,6 +136,11 @@ Both distributions use [Hatchling](https://hatch.pypa.io), with independent meta
 The component Makefiles provide TestPyPI upload targets through *twine*. Production PyPI uploads remain blocked until the full design scope and split-completion gates are satisfied. The root Makefile does not orchestrate publishing.
 
 Configure the `[testpypi]` entry in `~/.pypirc` before uploading a development release. A published version cannot be uploaded again, so bump the relevant component version before its next upload.
+
+Current split-development releases:
+
+* library: https://test.pypi.org/project/multigit-lib/1.0.0.dev1/
+* CLI: https://test.pypi.org/project/multigit/0.12.0.dev8/
 
 <sub>[back to top](#top).</sub>
 

@@ -1,6 +1,6 @@
 # Dev8 Stage Plan: Library Release Readiness
 
-**Overall status:** Dev8 complete; closed after user review. No package publication is required.
+**Overall status:** Dev8 complete and closed after user review. The outcome releases were published to TestPyPI.
 
 ## Objective
 
@@ -126,7 +126,7 @@ TestPyPI uploads and production publication are separate user-authorized actions
 
 ## Stage 3 Collateral Alignment (2026-DEC-13)
 
-- Updated root/component READMEs and agent guidance to distinguish the Dev8 source versions and dependency range from the older published TestPyPI versions. Historical changelog and publication records remain intact; current Dev8 entries are marked unpublished.
+- Updated root/component READMEs and agent guidance to distinguish the Dev8 source versions and dependency range from older published TestPyPI versions. Historical changelog and publication records remain intact.
 - Updated library and CLI Sphinx status/API guidance, made the CLI Sphinx release dynamic from `multigit_cli.__version__`, and aligned the design's current source/published status and resolved version decisions.
 - No Makefile changes were required; existing root and component targets remain consistent with the component package paths and quality gates.
 - Both component HTML documentation builds passed using temporary output directories. The library build initially emitted a missing `_static` warning; removing the unused `html_static_path` setting resolved it, and a follow-up library build passed without warnings. The CLI build passed with the local library source on `PYTHONPATH`. Root recursive acceptance and link checks were completed in Stage 4.
@@ -143,7 +143,7 @@ TestPyPI uploads and production publication are separate user-authorized actions
 ## Stage 5 Closeout (2026-DEC-13)
 
 - Stages 0–4 and their recorded acceptance checks are complete. The user reviewed the work as acceptable, so Dev8 is **closed**.
-- The Dev8 source versions remain unpublished and no package publication is required at this time. Neither TestPyPI nor production PyPI publication is authorized or recommended as part of this closeout.
+- The Dev8 source versions were subsequently published to TestPyPI: `multigit-lib==1.0.0.dev1` and `multigit==0.12.0.dev8`. The closeout itself did not authorize publication; the owner completed the uploads after closeout. Neither distribution was published to production PyPI.
 - Component CI/workflow refinement remains deferred until after production split publication and the owner's manual post-release acceptance. No later development stage is started by this closeout.
 - This closeout does not authorize publication or a subsequent stage.
 

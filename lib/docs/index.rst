@@ -44,10 +44,11 @@ Offline component tests cover repository status and update behavior, package imp
 Current Component Status
 ========================
 
-* The current Dev8 CLI source version is ``multigit==0.12.0.dev8``. It owns configuration discovery, YAML parsing, recursive workflows, rendering, and exit-code decisions.
-* The current Dev8 library source version is ``multigit-lib==1.0.0.dev1``. It owns per-repository Git status and update operations and imports as ``multigit_lib``.
+* The latest CLI release is ``multigit==0.12.0.dev8``. It owns configuration discovery, YAML parsing, recursive workflows, rendering, and exit-code decisions.
+* The latest library release is ``multigit-lib==1.0.0.dev1``. It owns per-repository Git status and update operations and imports as ``multigit_lib``.
 * The CLI source metadata requires ``multigit-lib>=1.0.0.dev1,<2`` through the installed distribution interface.
 * The repository root contains shared guidance and orchestration only; runtime code, tests, package metadata, and API docs are component-owned.
-* The latest TestPyPI releases remain ``multigit==0.12.0.dev7`` and ``multigit-lib==0.0.2.dev4``; the Dev8 source versions above have not been published.
+* The latest TestPyPI releases are ``multigit==0.12.0.dev8`` and ``multigit-lib==1.0.0.dev1``.
+* Published package pages: `multigit-lib 1.0.0.dev1 <https://test.pypi.org/project/multigit-lib/1.0.0.dev1/>`_ and `multigit 0.12.0.dev8 <https://test.pypi.org/project/multigit/0.12.0.dev8/>`_.
 * Production PyPI publication remains blocked pending split-completion approval.
 * CI workflows are deferred until after production publication and the owner's manual post-release acceptance; local quality and installation checks gate the first split release.

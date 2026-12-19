@@ -10,9 +10,9 @@ Retire the legacy root Python distribution only after compatibility, ownership, 
 
 ## Development Status
 
-Dev5 implementation, acceptance, TestPyPI publication, post-publication quality acceptance, and closeout are complete. Dev6 root-package retirement and component ownership transfer are also complete: repository-root `src/` and root distribution metadata are absent, while the root Makefile orchestrates `cli/` and `lib/`. Dev7's recursive-discovery acceptance is complete; its regression and CLI acceptance tests passed without requiring a production behavior change.
+Dev5 implementation, acceptance, TestPyPI publication, post-publication quality acceptance, and closeout are complete. Dev6 root-package retirement and component ownership transfer are complete: repository-root `src/` and root distribution metadata are absent, while the root Makefile orchestrates `cli/` and `lib/`. Dev7 recursive-discovery acceptance and Dev8 library-release readiness are complete. Dev8's test, build, documentation, package-boundary, and disposable-install gates passed, and both Dev8 distributions were subsequently published to TestPyPI.
 
-The latest TestPyPI releases remain `multigit-lib==0.0.2.dev4` and `multigit==0.12.0.dev7`; the published CLI release requires `multigit-lib>=0.0.2.dev4,<1`. The current Dev8 source metadata is `multigit-lib==1.0.0.dev1` and `multigit==0.12.0.dev8`, with the CLI requiring `multigit-lib>=1.0.0.dev1,<2`; these Dev8 versions have not been published. After Dev7 closeout, the owner published the CLI dev7 release to TestPyPI. A disposable third-party install check verified the CLI wheel and its library dependency together, and verified the library wheel alone exposes the library API without installing the CLI command. Neither split distribution has been published to production PyPI; production release remains blocked until the full design scope and split-completion requirements are approved.
+The latest TestPyPI releases are `multigit-lib==1.0.0.dev1` and `multigit==0.12.0.dev8`. The published CLI release requires `multigit-lib>=1.0.0.dev1,<2`; the library and CLI package pages are available on TestPyPI at [multigit-lib 1.0.0.dev1](https://test.pypi.org/project/multigit-lib/1.0.0.dev1/) and [multigit 0.12.0.dev8](https://test.pypi.org/project/multigit/0.12.0.dev8/). Earlier published releases remain `multigit-lib==0.0.2.dev4` and `multigit==0.12.0.dev7`; disposable install checks verify library-only and CLI-plus-library behavior. Neither split distribution has been published to production PyPI; production release remains blocked until the full design scope and split-completion requirements are approved.
 
 The Python library import remains `multigit_lib` as the final public namespace; no import rename is planned. The first stable library release remains a future gate. Component CI workflows and required branch-protection checks are intentionally deferred until after the final production-grade CLI/library split publication and the owner's manual post-release acceptance. Local builds, tests, documentation, and disposable-install checks are the release gates for that publication.
 
@@ -187,9 +187,10 @@ Bash Magic Enviro remains rooted at repository top level:
 
 CLI distribution depends on library distribution using a compatible major range:
 
-1. Latest published TestPyPI baseline: the CLI release depends on `multigit-lib>=0.0.2.dev4,<1`.
-2. Current Dev8 source contract: the CLI depends on `multigit-lib>=1.0.0.dev1,<2`. During prerelease integration, set the CLI's minimum library version to the latest `multigit-lib` development version; update that lower bound in the same change whenever the library dev version increases, even when earlier dev releases remain backwards compatible. Keep the `<2` upper bound for the intended 1.x line.
-3. Stable 1.x contract: multigit depends on multigit-lib>=1.0,<2.
+1. Latest published TestPyPI baseline: `multigit-lib==1.0.0.dev1` and `multigit==0.12.0.dev8`; the CLI depends on `multigit-lib>=1.0.0.dev1,<2`.
+2. Earlier published TestPyPI baseline: the `0.12.0.dev7` CLI depended on `multigit-lib>=0.0.2.dev4,<1`. This remains historical context.
+3. During prerelease integration, set the CLI's minimum library version to the latest `multigit-lib` development version; update that lower bound in the same change whenever the library dev version increases, even when earlier dev releases remain backwards compatible. Keep the `<2` upper bound for the intended 1.x line.
+4. Stable 1.x contract: multigit depends on multigit-lib>=1.0,<2.
 
 This allows independent evolution while protecting runtime compatibility.
 
@@ -286,9 +287,11 @@ This is the approved migration strategy that guided the split work. It is retain
 10. Refactor both cmd and library components to fully honor the final design goals once split completion is achieved.
 11. Normalize root recursive orchestration, component docs/test ownership, and future extraction seams for cmd/lib/lifecycle.
 
-## Dev5 Closeout Snapshot (2026-OCT-10)
+## Historical Dev5–Dev8 Milestones
 
-This historical snapshot records the completed Dev5 stage. The Dev6 stage plan is the execution authority for current work.
+### Dev5 Closeout Snapshot (2026-OCT-10)
+
+This historical snapshot records the completed Dev5 stage.
 
 ### Completed in the current milestone
 
@@ -297,6 +300,9 @@ This historical snapshot records the completed Dev5 stage. The Dev6 stage plan i
 3. **Dev4 Stage Complete (0.12.0.dev4 / multigit-lib 0.0.2.dev2)**: Real-time per-repository output restored through a synchronous library iterator; repository-level failures yield structured `ERROR` results and processing continues. **Regression 2 resolved**.
 4. **Dev5 Complete (`multigit==0.12.0.dev5`)**: Dev5 established the independently packaged `cli/` component, integrated it with `multigit-lib`, preserved CLI compatibility, and completed the offline acceptance and component quality gates. Legacy root-package retirement was prepared for the subsequent Dev6 stage.
 5. **Development Releases and Dev5 Closeout Complete**: TestPyPI contains `multigit-lib==0.0.2.dev3` and `multigit==0.12.0.dev5`; the CLI release declares `multigit-lib>=0.0.2.dev3,<1`. Post-publication quality acceptance checks passed and the final Dev5 closeout is complete. Production PyPI publication remains blocked by policy 19, and final-PyPI Makefile targets are disabled during the transition.
+6. **Dev6 Complete**: The repository-root Python distribution and `src/` package were retired. The root became orchestration/governance only, with `cli/` owning command behavior and `lib/` owning per-repository Git operations.
+7. **Dev7 Complete**: Offline recursive-subrepos discovery and self-update behavior were validated. Existing deep traversal and nested discovery behavior remained compatible, and no runtime behavior change was required.
+8. **Dev8 Complete (`multigit-lib==1.0.0.dev1`, `multigit==0.12.0.dev8`)**: The library was prepared for the 1.x line, retaining `multigit_lib` and `Gitrepo` as the public library surface. The CLI dependency contract was aligned to `multigit-lib>=1.0.0.dev1,<2`. Packaging, documentation, root gates, offline disposable installs, and local-fixture CLI workflows passed. Both development distributions were subsequently published to TestPyPI; neither was published to production PyPI.
 
 ### Explicitly not done yet
 
@@ -304,19 +310,13 @@ This historical snapshot records the completed Dev5 stage. The Dev6 stage plan i
 2. At this historical snapshot, no rename from `multigit_lib` to `multigit` had been attempted; the final naming decision now retains `multigit_lib`.
 3. Actual removal of the root legacy compatibility package remains deferred until the Dev6 legacy-retirement gates are satisfied.
 
-### Resume point recorded at Dev5 closeout
-
-1. TestPyPI development releases are `multigit-lib==0.0.2.dev3` and `multigit==0.12.0.dev5`; the CLI depends on the published library version.
-2. Dev5 is closed. Dev6 documentation review was subsequently approved; see the active Dev6 stage plan for current progress.
-3. At this snapshot, the `multigit_lib` namespace and root compatibility package were retained pending separate gates.
-
-## Current Refactoring Status (2026-DEC-13)
+## Current Refactoring Status (2026-DEC-19)
 
 Dev6 retired the repository-root Python distribution and removed root `src/`. The root is now orchestration/governance only; `cli/` owns command behavior, YAML loading, and recursive workflows, while `lib/` owns per-repository Git operations.
 
 Dev7 completed the CLI recursive-subrepos discovery checks. The new tests proved that existing deep configs are traversed, nested configs added by a parent update are found and queued during the same `--run`, and a normalized self-target is updated. The pre-existing orchestration already satisfied these behaviors, so Dev7 made no runtime behavior change. The CLI-only version bump to `0.12.0.dev7` was published to TestPyPI after stage closeout; `multigit-lib==0.0.2.dev4` remains unchanged. Disposable independent-environment checks confirmed the CLI wheel's entry point and recursive update workflow, plus direct use of the library-only install. Production PyPI publication remains blocked until split-completion policies are approved.
 
-Dev8 Stages 0–5 are complete and closed after user review. The source versions are `multigit-lib==1.0.0.dev1` and `multigit==0.12.0.dev8`, with CLI dependency `multigit-lib>=1.0.0.dev1,<2`. Root test/build/documentation gates passed, wheel and sdist metadata and package boundaries were verified, and clean offline installations passed dependency and CLI workflow checks. These versions remain unpublished, and no package publication is required at this time. Component CI/workflow refinement remains deferred until after production split publication and the owner's manual post-release acceptance.
+Dev8 is closed. The development releases `multigit-lib==1.0.0.dev1` and `multigit==0.12.0.dev8` are published on TestPyPI, with the CLI declaring `multigit-lib>=1.0.0.dev1,<2`. Root test/build/documentation gates, wheel/sdist boundaries, isolated installs, and local-fixture CLI workflows passed. No production PyPI release or CI/workflow change has occurred. Component CI remains deferred until after production split publication and the owner's manual post-release acceptance.
 
 ### Development Stage Strategy
 
@@ -330,16 +330,15 @@ Each development stage is managed with the following lifecycle:
 6. **Plan file deletion**: Keep the completed stage plan until its outcome is promoted here and used to prepare the next stage. Delete the prior plan after its successor plan is created; stage plans remain working documents, not long-term artifacts.
 7. **Permanent record**: Design doc (this file), CHANGELOG, source code, and git history remain. Build evidence is session-temporary.
 
-## Proposed Major Stage Roadmap (Dev8–Dev11)
+## Proposed Major Stage Roadmap (Dev9–Dev11)
 
-The following is a high-level proposal for planning after Dev7. It is guidance, not an active stage plan or authorization to begin work. Each stage still requires its own reviewed plan and explicit start approval.
+The following is a high-level proposal for planning after Dev8. It is guidance, not an active stage plan or authorization to begin work. Each stage still requires its own reviewed plan and explicit start approval.
 
 These goals intentionally describe outcomes rather than file-level implementation. During each stage's detailed analysis, assess the goal's impact on runtime/API behavior, packaging and dependency metadata, component and root Makefile targets, user and Sphinx documentation, tests, and CI/release gates. Carry applicable collateral work and its acceptance evidence into that stage plan; record when a category is unaffected. Keep exact files, commands, sequencing, and test evidence in the detailed plan.
 
-1. **Dev8 — Library release readiness and CLI dependency transition** — **Complete**: Keep `multigit_lib` as the library's final public import namespace. Resolve the 1.x prerelease serial and set the CLI's minimum library version to that latest development version; keep the two aligned on subsequent dev bumps. Prepare the stable API/release contract and align affected packaging, Makefiles, tests, and documentation. Validate library-only and CLI installs in disposable environments. No package publication is required for this stage; do not publish to production PyPI.
-2. **Dev9 — Final architecture and legacy closure**: Enforce the final CLI/library ownership boundaries, complete remaining zero-reference and replacement-coverage checks, and normalize component documentation, tests, and root orchestration. Preserve tested CLI and subrepos behavior.
-3. **Dev10 — Production release and post-release validation**: Only after the design's split-completion gates pass, publish the stable library first and then a compatible CLI release to production PyPI. Validate clean installation and the documented CLI/library contracts using local quality gates; the owner then manually tests the published results and confirms no major issues remain.
-4. **Dev11 — CI and workflow hardening**: Begin only after Dev10 publication and the owner's manual post-release acceptance. Refine and activate component CI lanes, GitHub Actions, and required checks for subsequent releases. This stage requires separate approval to add or configure repository workflows; CI is not a prerequisite for Dev10. The root smoke lane remains optional and non-blocking.
+1. **Dev9 — Final architecture and legacy closure**: Enforce the final CLI/library ownership boundaries, complete remaining zero-reference and replacement-coverage checks, and normalize component documentation, tests, and root orchestration. Preserve tested CLI and subrepos behavior.
+2. **Dev10 — Production release and post-release validation**: Only after the design's split-completion gates pass, publish the stable library first and then a compatible CLI release to production PyPI. Validate clean installation and the documented CLI/library contracts using local quality gates; the owner then manually tests the published results and confirms no major issues remain.
+3. **Dev11 — CI and workflow hardening**: Begin only after Dev10 publication and the owner's manual post-release acceptance. Refine and activate component CI lanes, GitHub Actions, and required checks for subsequent releases. This stage requires separate approval to add or configure repository workflows; CI is not a prerequisite for Dev10. The root smoke lane remains optional and non-blocking.
 
 Physical extraction into three repositories is deliberately not part of this sequence; defer it until installed integration, component CI, and release workflows are stable, and plan it separately.
 

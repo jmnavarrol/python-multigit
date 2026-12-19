@@ -13,7 +13,7 @@
 * `multigit 0.12.0.dev6`: CLI-owned configuration/orchestration release depending on `multigit-lib>=0.0.2.dev4,<1`. Published to TestPyPI.
 * Dev6 retired the root Python distribution and removed repository-root `src/`; the root Makefile now orchestrates components only.
 * `0.12.0.dev7`: added offline regression tests for recursive subrepos discovery and self-update behavior.
-* Dev8 development metadata and closeout: `multigit-lib==1.0.0.dev1` and `multigit==0.12.0.dev8`; the CLI source requires `multigit-lib>=1.0.0.dev1,<2`. Dev8 release-readiness gates passed and the stage is closed after user review. These versions are not published, and no package publication is required at this time; no runtime behavior or public import namespace changed.
+* Dev8 development metadata and closeout: `multigit-lib==1.0.0.dev1` and `multigit==0.12.0.dev8`; the CLI requires `multigit-lib>=1.0.0.dev1,<2`. Dev8 release-readiness gates passed and the stage is closed after review. Both prereleases are published to TestPyPI: [multigit-lib 1.0.0.dev1](https://test.pypi.org/project/multigit-lib/1.0.0.dev1/) and [multigit 0.12.0.dev8](https://test.pypi.org/project/multigit/0.12.0.dev8/). No runtime behavior or public import namespace changed.
 
 ## 0.11.9 (2026-MAY-31)
 * Differences from [previous tag](/../../compare/v0.11.8…v0.11.9).
