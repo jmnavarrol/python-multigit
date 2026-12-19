@@ -15,13 +15,17 @@ SDIST_FILE = $(DIST_DIR)/multigit-$(VERSION).tar.gz
 WHEEL_FILE = $(DIST_DIR)/multigit-$(VERSION)-py3-none-any.whl
 BUILD_INPUTS = $(PYPROJECT_FILE) $(README_FILE) $(PYTHON_FILES) $(TEST_FILES)
 DOC_INPUTS = $(DOC_FILES) $(PYTHON_FILES)
+TESTPYPI_LIBRARY_VERSION = 1.0.0.dev3
+TESTPYPI_LIBRARY_SPEC = multigit-lib==$(TESTPYPI_LIBRARY_VERSION)
+TESTPYPI_INDEX = https://test.pypi.org/simple/
+TESTPYPI_PREFLIGHT_DIR = $(CURDIR)/build/testpypi-preflight
 
 # Style table
 export C_BOLD := \033[1m
 export C_GREEN := \033[1;32m
 export C_NC := \033[0m
 
-.PHONY: help targets test build doc upload-tmp clean
+.PHONY: help targets test build doc preflight-tmp upload-tmp clean
 
 help: targets
 
@@ -52,7 +56,15 @@ $(DOC_INDEX): $(DOC_INPUTS)
 	sphinx-build -b html docs $(DOC_OUTPUT)/html
 	sphinx-build -b linkcheck docs $(DOC_OUTPUT)/linkcheck
 
-upload-tmp: build
+preflight-tmp:
+	mkdir -p $(TESTPYPI_PREFLIGHT_DIR)
+	$(PYTHON) -m pip download --disable-pip-version-check \
+		--dest $(TESTPYPI_PREFLIGHT_DIR) \
+		--only-binary=:all: \
+		--index-url $(TESTPYPI_INDEX) \
+		$(TESTPYPI_LIBRARY_SPEC)
+
+upload-tmp: build preflight-tmp
 	$(UPLOADER) --repository testpypi dist/*
 
 # upload: build

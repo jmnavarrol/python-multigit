@@ -8,7 +8,8 @@ export C_NC := \033[0m
 
 .PHONY: targets date test build doc clean \
 	lib-test lib-build lib-doc lib-clean \
-	cli-test cli-build cli-doc cli-clean
+	cli-test cli-build cli-doc cli-clean \
+	upload-tmp upload-tmp-lib upload-tmp-cli
 
 targets:
 	@echo -e "${C_BOLD}Root orchestration targets:${C_NC}"
@@ -56,3 +57,11 @@ cli-doc:
 
 cli-clean:
 	$(MAKE) -C cli clean
+
+upload-tmp: upload-tmp-cli
+
+upload-tmp-lib:
+	$(MAKE) -C lib upload-tmp
+
+upload-tmp-cli: upload-tmp-lib
+	$(MAKE) -C cli upload-tmp

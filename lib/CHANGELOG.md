@@ -1,5 +1,11 @@
 # CHANGELOG
 
+## 1.0.0.dev3 (2026-DEC-19 Dev10 TestPyPI release)
+* Published the Dev10 library release for the stable 1.x split line.
+* Retains `multigit_lib` and `Gitrepo` as the public library API.
+* Offline library tests, builds, docs, package boundaries, and disposable installs pass in the local acceptance gate.
+* Published to TestPyPI: https://test.pypi.org/project/multigit-lib/1.0.0.dev3/
+
 ## 1.0.0.dev2 (2026-DEC-19 Dev9 TestPyPI release)
 * Removed the remaining process-level script execution residue from `Gitrepo`; the library now exposes only reusable repository operations and public package metadata.
 * Finalized and published the Dev9 library release for the `1.0.0.dev2` prerelease line.

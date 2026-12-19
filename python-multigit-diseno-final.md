@@ -12,11 +12,11 @@ Retire the legacy root Python distribution only after compatibility, ownership, 
 
 Dev5 implementation, acceptance, TestPyPI publication, post-publication quality acceptance, and closeout are complete. Dev6 root-package retirement and component ownership transfer are complete: repository-root `src/` and root distribution metadata are absent, while the root Makefile orchestrates `cli/` and `lib/`. Dev7 recursive-discovery acceptance and Dev8 library-release readiness are complete. Dev8's test, build, documentation, package-boundary, and disposable-install gates passed, and both Dev8 distributions were subsequently published to TestPyPI.
 
-The latest TestPyPI releases are `multigit-lib==1.0.0.dev2` and `multigit==0.12.0.dev9`. The published CLI release requires `multigit-lib>=1.0.0.dev2,<2`; the library and CLI package pages are available on TestPyPI at [multigit-lib 1.0.0.dev2](https://test.pypi.org/project/multigit-lib/1.0.0.dev2/) and [multigit 0.12.0.dev9](https://test.pypi.org/project/multigit/0.12.0.dev9/). Earlier published releases remain `multigit-lib==0.0.2.dev4`, `multigit-lib==1.0.0.dev1`, `multigit==0.12.0.dev7`, and `multigit==0.12.0.dev8`; disposable install checks verify library-only and CLI-plus-library behavior. Neither split distribution has been published to production PyPI; production release remains blocked until the full design scope and split-completion requirements are approved.
+The latest TestPyPI releases are `multigit-lib==1.0.0.dev3` and `multigit==0.12.0.dev10`. The published CLI release requires `multigit-lib>=1.0.0.dev3,<2`; the library and CLI package pages are available on TestPyPI at [multigit-lib 1.0.0.dev3](https://test.pypi.org/project/multigit-lib/1.0.0.dev3/) and [multigit 0.12.0.dev10](https://test.pypi.org/project/multigit/0.12.0.dev10/). Historical published releases include `multigit-lib==1.0.0.dev2`, `multigit==0.12.0.dev9`, `multigit-lib==0.0.2.dev4`, `multigit-lib==1.0.0.dev1`, `multigit==0.12.0.dev7`, and `multigit==0.12.0.dev8`; disposable install checks verify library-only and CLI-plus-library behavior. Neither split distribution has been published to production PyPI; production release remains blocked until the full design scope and split-completion requirements are approved.
 
 Dev9 implementation and acceptance are complete and closed after positive owner review. The source pair is `multigit-lib==1.0.0.dev2` and `multigit==0.12.0.dev9`, with CLI dependency `multigit-lib>=1.0.0.dev2,<2`. Both Dev9 artifacts were subsequently published to TestPyPI. No production PyPI or workflow change occurred.
 
-The Python library import remains `multigit_lib` as the final public namespace; no import rename is planned. Dev10 is ready to start as a separately approved stage. It will finalize the TestPyPI-only library/CLI pair, add root `upload-tmp` orchestration that uploads the library before the CLI, coalesce public documentation, and stop at manual in-the-wild validation. Production PyPI and workflow/CI activation remain separate future decisions.
+The Python library import remains `multigit_lib` as the final public namespace; no import rename is planned. Dev10 publishes `multigit-lib==1.0.0.dev3` and `multigit==0.12.0.dev10`, with CLI dependency `multigit-lib>=1.0.0.dev3,<2`. Public documentation is coalesced around this pair; manual in-the-wild validation remains a separate owner action. Production PyPI and workflow/CI activation remain separate future decisions.
 
 Split the current single Python distribution into two independent distributions, kept in a single Git repository and still built with hatchling:
 
@@ -190,8 +190,8 @@ Bash Magic Enviro remains rooted at repository top level:
 
 CLI distribution depends on library distribution using a compatible major range:
 
-1. Latest published TestPyPI baseline: `multigit-lib==1.0.0.dev2` and `multigit==0.12.0.dev9`; the CLI depends on `multigit-lib>=1.0.0.dev2,<2`.
-2. Earlier published TestPyPI baseline: the `0.12.0.dev7` CLI depended on `multigit-lib>=0.0.2.dev4,<1`. This remains historical context.
+1. Latest published TestPyPI releases: `multigit-lib==1.0.0.dev3` and `multigit==0.12.0.dev10`; the CLI depends on `multigit-lib>=1.0.0.dev3,<2`.
+2. Historical published TestPyPI baselines: Dev9 used `multigit-lib==1.0.0.dev2` and `multigit==0.12.0.dev9` with `multigit-lib>=1.0.0.dev2,<2`; the `0.12.0.dev7` CLI used `multigit-lib>=0.0.2.dev4,<1`.
 3. During prerelease integration, set the CLI's minimum library version to the latest `multigit-lib` development version; update that lower bound in the same change whenever the library dev version increases, even when earlier dev releases remain backwards compatible. Keep the `<2` upper bound for the intended 1.x line.
 4. Stable 1.x contract: multigit depends on multigit-lib>=1.0,<2.
 
@@ -316,9 +316,9 @@ The entries below summarize the completed stages across the split effort.
 
 The repository-root Python distribution and `src/` package are retired. The root is orchestration/governance only: `cli/` owns command behavior, YAML loading, recursive workflows, rendering, and exit codes; `lib/` owns normalized per-repository status/update operations.
 
-Dev9 is complete and closed after positive owner review. The latest TestPyPI releases are `multigit-lib==1.0.0.dev2` and `multigit==0.12.0.dev9`, with CLI dependency `multigit-lib>=1.0.0.dev2,<2`. Production PyPI publication and component CI remain deferred until the corresponding approved stages.
+Dev9 is complete and closed after positive owner review. Historical Dev9 TestPyPI releases are `multigit-lib==1.0.0.dev2` and `multigit==0.12.0.dev9`, with CLI dependency `multigit-lib>=1.0.0.dev2,<2`. The current Dev10 TestPyPI releases are `multigit-lib==1.0.0.dev3` and `multigit==0.12.0.dev10`. Production PyPI publication and component CI remain deferred until the corresponding approved stages.
 
-Dev10 is ready but not started. Its stage plan is `plan-finalTestPyPIReleaseInTheWildValidationDev10Stage.prompt.md`. It will finalize and publish the final TestPyPI candidate pair, coalesce public-facing documentation, and stop before manual in-the-wild validation for owner confirmation.
+Dev10 is complete in its public-release coalescence. Its published TestPyPI pair is `multigit-lib==1.0.0.dev3` and `multigit==0.12.0.dev10`, with CLI dependency `multigit-lib>=1.0.0.dev3,<2`. Its stage plan is `plan-finalTestPyPIReleaseInTheWildValidationDev10Stage.prompt.md`. Manual in-the-wild validation remains a separate owner action.
 
 ### Development Stage Strategy
 
@@ -374,7 +374,7 @@ The library and CLI are already separate, independently packaged components in t
 12. Root `make test`, `make build`, and `make doc` remain functional as recursive orchestration over component Makefiles.
 13. Component test suites run offline by default.
 14. Component Sphinx stacks build successfully through component targets and root recursive doc target.
-15. Publishing remains component-owned. The root may coordinate component `upload-tmp` targets, publish the library before the CLI, and must keep production upload targets disabled until separate reactivation approval.
+15. Publishing remains component-owned and owner-operated. The root may coordinate component `upload-tmp` targets, publish the library before the CLI, and must keep production upload targets disabled until separate reactivation approval. The AI must not execute remote publication operations.
 16. Repository keeps low-coupling boundaries that allow future extraction into cmd/lib/lifecycle repositories.
 
 ## Resolved Pre-Implementation Decisions
@@ -382,4 +382,4 @@ The library and CLI are already separate, independently packaged components in t
 1. **Resolved for Dev8:** select library `1.0.0.dev1` and CLI `0.12.0.dev8`, set the CLI floor to `multigit-lib>=1.0.0.dev1,<2`, and use stable `>=1.0,<2` only when `1.0.0` is available in the target index. The old `0.1.0` initial-version statement is superseded by the actual `0.0.2.dev4` published baseline. The final library import namespace remains `multigit_lib`; no rename or alias is planned.
 2. **Resolved for Dev5:** create the design-prescribed `cli/` component now; do not introduce a temporary root `src/multigit_cli` layout.
 3. **Resolved for Dev9:** use library `1.0.0.dev2`, CLI `0.12.0.dev9`, and CLI dependency `multigit-lib>=1.0.0.dev2,<2`. Bind the CLI to the latest library development version rather than retaining the older published floor. CI/workflows and production publication remain out of scope.
-4. **Prepared for Dev10:** finalize and publish the final TestPyPI pair, add root library-first `upload-tmp` orchestration, coalesce public documentation, and stop at manual in-the-wild validation. No production upload or CI/workflow activation is authorized.
+4. **Resolved for Dev10:** use source candidates `1.0.0.dev3` and `0.12.0.dev10`, with CLI dependency `multigit-lib>=1.0.0.dev3,<2`. Coalesce public documentation, then hand owner-operated library-first TestPyPI publication back to the owner. Stop at manual in-the-wild validation. No AI remote publication, production upload, or CI/workflow activation is authorized.

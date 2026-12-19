@@ -13,7 +13,7 @@ class TestMultigitLibSmoke(unittest.TestCase):
     def test_version(self):
         version = multigit_lib.__version__
         self.assertIsInstance(version, str)
-        self.assertEqual(version, "1.0.0.dev2")
+        self.assertEqual(version, "1.0.0.dev3")
         self.assertNotEqual(version.strip(), "")
         self.assertRegex(
             version,

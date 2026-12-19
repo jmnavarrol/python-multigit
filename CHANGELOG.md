@@ -1,6 +1,8 @@
 # CHANGELOG
 
 ## Next Release
+* Dev10 final split releases are `multigit-lib==1.0.0.dev3` and `multigit==0.12.0.dev10`, with CLI dependency `multigit-lib>=1.0.0.dev3,<2`.
+* Published to TestPyPI: [multigit-lib 1.0.0.dev3](https://test.pypi.org/project/multigit-lib/1.0.0.dev3/) and [multigit 0.12.0.dev10](https://test.pypi.org/project/multigit/0.12.0.dev10/).
 * Differences from [previous tag](/../../compare/v0.11.9…main).
 * copilot: AI-related configuration refined.
 * `0.12.0.dev1`: `0.11.9` splitting on cmd and lib components done.
@@ -21,7 +23,6 @@
 * Stage 6 passed root tests/build/docs, package separation checks, and disposable installs.
 * Stage 7 is complete and the owner approved the Dev9 status. Dev9 is closed.
 * After closeout, Dev9 artifacts were published to TestPyPI: `multigit-lib==1.0.0.dev2` and `multigit==0.12.0.dev9`. No production PyPI or workflow change occurred.
-* Dev10 is ready but not started: final TestPyPI candidate versions, root library-first publication orchestration, documentation coalescence, and manual in-the-wild validation remain for a separately authorized stage.
 
 ## 0.11.9 (2026-MAY-31)
 * Differences from [previous tag](/../../compare/v0.11.8…v0.11.9).

@@ -2,7 +2,7 @@
 
 Reusable library component for python-multigit. It owns per-repository Git status and update operations over normalized native configuration objects.
 
-The current source and latest published TestPyPI version is `multigit-lib==1.0.0.dev2`. The repository root provides shared guidance and recursive build, test, documentation, and cleanup orchestration. This component owns the library source, tests, documentation, and packaging for `multigit-lib`.
+The published TestPyPI release is `multigit-lib==1.0.0.dev3`. Historical Dev9 remains `multigit-lib==1.0.0.dev2`. The repository root provides shared guidance and recursive build, test, documentation, and cleanup orchestration. This component owns the library source, tests, documentation, and packaging for `multigit-lib`.
 
 **Contents:**<a name="contents"></a>
 1. [usage](#usage)
@@ -47,9 +47,9 @@ Component HTML is written under `lib/build/sphinx-doc/html/`.
 <sub>[back to top](#top).</sub>
 
 ### publish<a name="publish"></a>
-The latest published TestPyPI version is `multigit-lib==1.0.0.dev2`.
+The latest published TestPyPI release is `multigit-lib==1.0.0.dev3`.
 
-Published package page: https://test.pypi.org/project/multigit-lib/1.0.0.dev2/
+Published package page: https://test.pypi.org/project/multigit-lib/1.0.0.dev3/
 
 For future uploads (new versions only), configure a `[testpypi]` entry in `~/.pypirc` with the credentials to be used by `twine upload --repository testpypi`, then run `make upload-tmp`.
 

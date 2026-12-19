@@ -22,7 +22,7 @@ classifiers = [
     "License :: OSI Approved :: GNU General Public License v3 (GPLv3)",
 ]
 dependencies = [
-    "multigit-lib>=1.0.0.dev2,<2",
+    "multigit-lib>=1.0.0.dev3,<2",
     "colorama",
     "Cerberus",
     "GitPython",

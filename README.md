@@ -20,7 +20,7 @@ The general idea is to offer a simple way of managing *"workspaces"* integrating
 ----
 
 ## usage<a name="usage"></a>
-The earlier single-distribution `multigit` release is available on PyPI, while the split development releases are available on TestPyPI. The latest published split releases are `multigit==0.12.0.dev9` (import package `multigit_cli`, command `multigit`) and `multigit-lib==1.0.0.dev2` (import package `multigit_lib`). The CLI dependency contract is `multigit-lib>=1.0.0.dev2,<2`. See the [CLI component](./cli/README.md) and [library component](./lib/README.md) for current development guidance. Neither split distribution has been published to production PyPI.
+The earlier single-distribution `multigit` release is available on PyPI, while the split library and CLI distributions are published on TestPyPI and production promotion remains deferred. The final Dev10 pair is `multigit==0.12.0.dev10` (import package `multigit_cli`, command `multigit`) and `multigit-lib==1.0.0.dev3` (import package `multigit_lib`). The CLI dependency contract is `multigit-lib>=1.0.0.dev3,<2`. Historical Dev9 remains available at `multigit==0.12.0.dev9` and `multigit-lib==1.0.0.dev2`. See the [CLI component](./cli/README.md) and [library component](./lib/README.md) for current development guidance. Neither split distribution has been published to production PyPI.
 
 *multigit* expects a YAML file named **subrepos** in the current dir (see [example](./example/subrepos)).  Optionally, if there's no *subrepos* file in the current dir **and** the current directory is within a git sandbox, *multigit* will try to find a *subrepos* file at the git sandbox's root.
 
@@ -96,7 +96,7 @@ The component workflows are owned by their local Makefiles:
 * `cd lib && make test`, `make build`, `make doc`, `make upload-tmp`
 * `cd cli && make test`, `make build`, `make doc`, `make upload-tmp`
 * root `make test`, `make build`, `make doc`, and `make clean` recursively coordinate both components
-* Dev10 will add root `make upload-tmp` with library-before-CLI ordering and TestPyPI pre-flight
+* root `make upload-tmp` performs owner-operated TestPyPI publication with library-before-CLI ordering and exact-library pre-flight
 
 <sub>[back to top](#top).</sub>
 
@@ -125,7 +125,7 @@ You can browse the public project documentation online at https://jmnavarrol.git
 ### build<a name="build"></a>
 The root remains an orchestration surface, not a Python distribution:
 
-* root flow: `make test`, `make build`, `make doc`, `make clean`; Dev10 will add ordered `make upload-tmp`
+* root flow: `make test`, `make build`, `make doc`, `make clean`; owner-operated publication is `make upload-tmp`
 * library flow: `cd lib && make test`, `make build`, `make doc`, `make upload-tmp`
 * CLI flow: `cd cli && make test`, `make build`, `make doc`, `make upload-tmp`
 
@@ -134,14 +134,14 @@ Both distributions use [Hatchling](https://hatch.pypa.io), with independent meta
 <sub>[back to top](#top).</sub>
 
 ### publish<a name="publish"></a>
-The component Makefiles provide TestPyPI upload targets through *twine*. Production PyPI uploads remain blocked until a future explicitly approved promotion stage. Dev10 will add root TestPyPI orchestration that uploads `multigit-lib` before `multigit` and pre-flights the library version on TestPyPI.
+The component Makefiles provide TestPyPI upload targets through *twine*. Production PyPI uploads remain blocked until a future explicitly approved promotion stage. The owner-operated root target uploads `multigit-lib` before `multigit` and pre-flights the library version on TestPyPI.
 
 Configure the `[testpypi]` entry in `~/.pypirc` before uploading a development release. A published version cannot be uploaded again, so bump the relevant component version before its next upload.
 
 Latest published split-development releases:
 
-* library: https://test.pypi.org/project/multigit-lib/1.0.0.dev2/
-* CLI: https://test.pypi.org/project/multigit/0.12.0.dev9/
+* library: https://test.pypi.org/project/multigit-lib/1.0.0.dev3/
+* CLI: https://test.pypi.org/project/multigit/0.12.0.dev10/
 
 <sub>[back to top](#top).</sub>
 

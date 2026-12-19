@@ -15,7 +15,7 @@ class TestCliPackageContracts(unittest.TestCase):
     def test_cli_package_exposes_version(self):
         module = importlib.import_module('multigit_cli')
         self.assertTrue(hasattr(module, '__version__'))
-        self.assertEqual(module.__version__, '0.12.0.dev9')
+        self.assertEqual(module.__version__, '0.12.0.dev10')
 
     def test_cli_requires_current_library_prerelease(self):
         pyproject = Path(__file__).resolve().parents[1] / 'pyproject.toml'
@@ -28,7 +28,7 @@ class TestCliPackageContracts(unittest.TestCase):
 
         requirement = Requirement(match.group(1))
         current_version = Version(multigit_lib.__version__)
-        expected_version = Version('1.0.0.dev2')
+        expected_version = Version('1.0.0.dev3')
         self.assertEqual(current_version, expected_version)
         self.assertEqual(
             {
@@ -91,6 +91,34 @@ class TestCliPackageContracts(unittest.TestCase):
         self.assertIn('WHEEL_FILE = $(DIST_DIR)/multigit-$(VERSION)-py3-none-any.whl', makefile)
         self.assertIn('$(SDIST_FILE): $(BUILD_INPUTS)', makefile)
         self.assertIn('$(WHEEL_FILE): $(BUILD_INPUTS)', makefile)
+
+    def test_root_makefile_declares_library_first_testpypi_orchestration(self):
+        makefile = (
+            Path(__file__).resolve().parents[2] / 'Makefile'
+        ).read_text(encoding='utf-8')
+
+        self.assertIn('upload-tmp: upload-tmp-cli', makefile)
+        self.assertIn('upload-tmp-lib:', makefile)
+        self.assertIn('$(MAKE) -C lib upload-tmp', makefile)
+        self.assertIn('upload-tmp-cli: upload-tmp-lib', makefile)
+        self.assertIn('$(MAKE) -C cli upload-tmp', makefile)
+
+    def test_cli_makefile_preflights_exact_library_version_on_testpypi(self):
+        makefile = (
+            Path(__file__).resolve().parents[1] / 'Makefile'
+        ).read_text(encoding='utf-8')
+
+        self.assertIn('1.0.0.dev3', makefile)
+        self.assertIn('test.pypi.org/simple', makefile)
+        self.assertRegex(
+            makefile,
+            re.compile(r'-m pip download'),
+        )
+        self.assertIn('TESTPYPI_LIBRARY_SPEC = multigit-lib==$(TESTPYPI_LIBRARY_VERSION)', makefile)
+        self.assertRegex(
+            makefile,
+            re.compile(r'upload-tmp: build preflight-tmp'),
+        )
 
 
 if __name__ == '__main__':

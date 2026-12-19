@@ -50,9 +50,10 @@ Offline component tests cover repository status and update behavior, package imp
 Current Component Status
 ========================
 
-* The current source and latest published library release is ``multigit-lib==1.0.0.dev2``.
+* The published TestPyPI library release is ``multigit-lib==1.0.0.dev3``.
+* Historical Dev9 release: ``multigit-lib==1.0.0.dev2``.
 * The public import namespace remains ``multigit_lib``.
 * The repository component owns per-repository status/update operations, its tests, documentation, package metadata, and build artifacts.
-* The published package page is `multigit-lib 1.0.0.dev2 <https://test.pypi.org/project/multigit-lib/1.0.0.dev2/>`_.
+* The published package page is `multigit-lib 1.0.0.dev3 <https://test.pypi.org/project/multigit-lib/1.0.0.dev3/>`_.
 * Production PyPI publication remains blocked pending split-completion approval.
 * CI workflow hardening is deferred to a later maintenance effort; local quality and installation checks remain the current release gates.

@@ -58,8 +58,8 @@ Local test scaffolding:
 - Do not run publication commands (TestPyPI/PyPI uploads) unless the user explicitly asks for that specific step.
 - When adding or editing Makefile targets, model real source-to-target dependencies (inputs and concrete outputs), not stamp-only shortcuts.
 - Component-level build targets should depend on test and doc targets so packaging happens only after quality gates pass.
-- For Dev10, root `upload-tmp` orchestration must publish the library before the CLI. Define `upload-tmp-lib`, `upload-tmp-cli: upload-tmp-lib`, and `upload-tmp: upload-tmp-cli`, and pre-flight TestPyPI availability of the exact library version before CLI upload.
-- Dev10 is ready but not started. Use `plan-finalTestPyPIReleaseInTheWildValidationDev10Stage.prompt.md` only after explicit authorization to start its stages.
+- For Dev10, root `upload-tmp` orchestration provides owner-operated library-before-CLI publication. Define `upload-tmp-lib`, `upload-tmp-cli: upload-tmp-lib`, and `upload-tmp: upload-tmp-cli`, and pre-flight TestPyPI availability of the exact library version before CLI upload.
+- Dev10 is in Stage 6 documentation/release coalescence. AI agents must not execute upload targets or perform remote writes; publication remains owner-operated.
 - Temporary artifacts policy: prefer paths already ignored by Git (for example build/ or subpaths under it) for one-off scripts, logs, and generated evidence.
 - If a repository-root temporary directory is needed for tooling compatibility, it must be explicitly gitignored before use.
 

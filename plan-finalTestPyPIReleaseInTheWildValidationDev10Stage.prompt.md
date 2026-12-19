@@ -1,13 +1,13 @@
 # Dev10 Stage Plan: Final TestPyPI Release and In-the-Wild Validation
 
-**Overall status:** Plan ready; implementation not started.
+**Overall status:** Stage 6 complete. Stage 7 awaiting owner publication.
 
 ## Objective
 
 Finalize the library and CLI distributions for TestPyPI, normalize the root
 publication workflow around the required library-before-CLI dependency chain,
-coalesce public-facing documentation, publish the final Dev10 artifacts, and
-prepare a manual in-the-wild validation checkpoint.
+coalesce public-facing documentation, prepare the owner publication handoff,
+and support the owner's manual in-the-wild validation checkpoint.
 
 Dev10 is the pre-production release stage. It does not publish either
 distribution to production PyPI, reactivate production upload targets, activate
@@ -58,16 +58,16 @@ No version decision is authorized by this plan alone.
 2. Update component source metadata and CLI dependency metadata consistently.
 3. Apply only final ownership or compatibility fixes required for the release.
 4. Normalize component tests and Makefiles for final candidate inputs and outputs.
-5. Add root TestPyPI publication orchestration:
+5. Add owner-operated root TestPyPI publication orchestration:
    - add `upload-tmp`;
    - publish `lib/` first;
    - publish `cli/` only after the library upload succeeds;
    - keep production `upload` targets disabled.
 6. Run complete offline and disposable-environment acceptance.
-7. Publish the library and CLI through the root TestPyPI loop.
-8. Validate the published TestPyPI versions in clean environments.
-9. Coalesce current READMEs, Sphinx pages, design status, and changelogs around
+7. Coalesce current READMEs, Sphinx pages, design status, and changelogs around
    the final split result rather than every intermediate `.devNN` milestone.
+8. Prepare the owner for library-first TestPyPI publication and stop.
+9. Accept the owner's publication and validation results for review.
 10. Stop at a manual in-the-wild validation checkpoint and await owner feedback.
 
 ## In Scope
@@ -77,7 +77,7 @@ No version decision is authorized by this plan alone.
 - Component test revisions that prove public behavior.
 - Component Makefile normalization required by final build and upload inputs.
 - Root `upload-tmp` orchestration that delegates in the required order.
-- TestPyPI library and CLI publication.
+- Owner-operated TestPyPI library and CLI publication tooling.
 - Package metadata, wheel/sdist, and clean disposable-install validation.
 - README, Sphinx, changelog, design-status, and agent-guidance alignment.
 - Residual-risk and closeout recording.
@@ -94,6 +94,7 @@ No version decision is authorized by this plan alone.
   recursive traversal, or exit codes.
 - Manual in-the-wild validation performed by the AI agent.
 - User-owned Git operations, commits, pushes, tags, and branches.
+- AI-operated TestPyPI, Git, or other remote write operations.
 
 ## Final Architecture Boundary
 
@@ -126,31 +127,31 @@ Preserve observable behavior and subrepos semantics throughout Dev10.
 
 ## Stage Lifecycle
 
-1. **Stage 0 - Final baseline and version decision**
+1. **Stage 0 - Final baseline and version decision - DONE**
    - Review the worktree and the Dev9 baseline.
    - Confirm a single final library/CLI version candidate pair.
    - Capture baseline tests, builds, docs, package metadata, and residual risks.
    - Stop until the version pair is explicitly approved.
 
-2. **Stage 1 - Red-phase release readiness tests**
+2. **Stage 1 - Red-phase release readiness tests - DONE**
    - Add or revise focused tests for final versions, dependency metadata,
      public package boundaries, and root upload orchestration.
    - Confirm failures identify only the intended release-readiness issue.
    - Stop for review before implementation.
 
-3. **Stage 2 - Final version and metadata transition**
+3. **Stage 2 - Final version and metadata transition - DONE**
    - Bump the library and CLI source versions.
    - Set the CLI dependency lower bound to the approved final library version.
    - Retain `<2` unless an explicit stable-policy decision changes it.
    - Update directly affected tests and metadata.
 
-4. **Stage 3 - Final architecture and behavior cleanup**
+4. **Stage 3 - Final architecture and behavior cleanup - DONE**
    - Apply only release-readiness corrections in the owning component.
    - Preserve CLI behavior and subrepos semantics.
    - Remove remaining legacy or transitional references only after replacement
      coverage and zero-reference evidence pass.
 
-5. **Stage 4 - Test, Makefile, and root orchestration normalization**
+5. **Stage 4 - Test, Makefile, and root orchestration normalization - DONE**
    - Reconcile component test ownership.
    - Normalize component build/doc/upload targets.
    - Add root `upload-tmp` orchestration:
@@ -161,38 +162,39 @@ Preserve observable behavior and subrepos semantics throughout Dev10.
        CLI upload path before invoking Twine.
    - Keep production targets commented or disabled.
 
-6. **Stage 5 - Local full acceptance**
+6. **Stage 5 - Local full acceptance - DONE**
    - Run root tests, builds, docs, package inspections, and disposable installs.
    - Verify library-only and CLI-plus-library boundaries.
    - Verify `--help`, `--version`, `--status`, `--run`, and missing-library behavior.
    - Confirm no unrelated workflow or source change is present.
    - Stop before publication for explicit approval.
 
-7. **Stage 6 - TestPyPI publication loop**
-   - Run the root `upload-tmp` target.
-   - Confirm library publication succeeds and the library artifact is available
-     from TestPyPI.
-    - Verify clean library-only installation.
-    - Confirm the CLI upload pre-flight resolves the exact library version and
-      dependency range before CLI publication.
-   - Publish CLI artifacts and verify clean CLI-plus-library installation.
-   - Record package URLs, versions, metadata, and installation evidence.
-
-8. **Stage 7 - Documentation and release coalescence**
+7. **Stage 6 - Documentation and release coalescence - DONE**
    - Update current READMEs and Sphinx pages to the final TestPyPI pair.
    - Coalesce changelogs around the overall split result and public behavior.
    - Preserve useful historical milestones only where they add context.
    - Remove stale unpublished, proposed, intermediate, or contradictory status.
    - Clearly mark TestPyPI-only publication and deferred production promotion.
+   - Stop before any owner publication action.
 
-9. **Stage 8 - Closeout and manual validation checkpoint**
-   - Record automated release evidence and residual risks.
-   - Set the plan to waiting for manual in-the-wild owner validation.
+8. **Stage 7 - Owner publication handoff**
+   - The owner publishes `multigit-lib` first and confirms it is available.
+   - The owner verifies the exact library version and dependency resolution.
+   - The owner publishes `multigit`, then reports package URLs and evidence.
+   - The AI performs no TestPyPI, Git, or other remote write operation.
+   - Return to this session with the publication results.
+
+9. **Stage 8 - Owner validation review and closeout**
+   - Review the owner's reported package URLs and installation evidence.
+   - Review manual in-the-wild behavior and failures, if any.
+   - Record approved closeout status or the next release-critical Dev10 fix.
+   - Set the plan to waiting for manual owner validation or closed after review.
    - Stop; no automated tool is considered a substitute for this checkpoint.
 
 ## Root Upload Target
 
-The approved root target must make cross-distribution order explicit:
+The approved root target must make cross-distribution order explicit for the
+owner-operated publication handoff:
 
 ```make
 upload-tmp: upload-tmp-cli
@@ -220,24 +222,24 @@ The library and CLI Make targets may retain component-local names such as
 Aliases may improve direct observability, but they must not replace or weaken
 the explicit library-before-CLI dependency.
 
-Do not enable production upload targets.
+Do not enable production upload targets. The AI must not execute any component
+or root upload target or perform any remote write operation.
 
-## TestPyPI Publication Loop
+## Owner TestPyPI Publication Handoff
 
-The automated loop is:
+The owner-controlled loop is:
 
-1. Upload `multigit-lib`.
+1. Publish `multigit-lib`.
 2. Wait until the artifact is index-visible.
-3. Pre-flight clean library-only installation.
+3. Verify clean library-only installation.
 4. Verify CLI metadata accepts the published library version.
-5. Upload `multigit`.
-6. Pre-flight clean CLI-plus-library installation.
+5. Publish `multigit`.
+6. Verify clean CLI-plus-library installation.
 
-Do not upload a CLI artifact while the required library version is absent or
-unresolvable on the target index.
-
-Twine and credentials are owner/configuration concerns. The stage must not
-commit credentials or alter unrelated user configuration.
+Do not publish a CLI artifact while the required library version is absent or
+unresolvable on the target index. Twine and credentials remain owner/configuration
+concerns. This session must not commit credentials or alter unrelated user
+configuration.
 
 ## Acceptance Criteria
 
@@ -256,7 +258,7 @@ commit credentials or alter unrelated user configuration.
 - Library and CLI Sphinx HTML/link-check gates pass.
 - Wheel and sdist contents remain correctly separated.
 - `pip check` passes in clean disposable environments.
-- The root `upload-tmp` target uploads the library first and the CLI second.
+- The owner-operated root `upload-tmp` target uploads the library first and the CLI second.
 - TestPyPI package URLs and installed package metadata are recorded.
 - Public documentation and changelogs describe the overall final split rather
   than every intermediate development stage.
@@ -265,7 +267,8 @@ commit credentials or alter unrelated user configuration.
 
 ## Manual In-the-Wild Validation Gate
 
-Automated acceptance ends before external validation.
+Automated acceptance ends before external validation and before any owner
+publication action.
 
 The owner will install and run the published TestPyPI artifacts on their own
 machines or environments and manually verify relevant real-world behavior.
@@ -305,9 +308,3 @@ If validation passes:
 - Component CI and GitHub workflows remain deferred.
 - Host-specific Git configuration or external credentials may affect manual
   validation but must not alter source behavior.
-
-## Stage 0 Plan Gate
-
-The plan is ready for review. Implementation, version changes, source edits,
-root Makefile changes, and publication remain gated until explicit approval to
-start Dev10 Stage 0.
