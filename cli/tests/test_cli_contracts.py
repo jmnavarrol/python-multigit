@@ -1,13 +1,48 @@
 import importlib
 import io
+import re
 import unittest
 from contextlib import redirect_stdout
+from pathlib import Path
+
+from packaging.requirements import Requirement
+from packaging.version import Version
+
+import multigit_lib
 
 
 class TestCliPackageContracts(unittest.TestCase):
     def test_cli_package_exposes_version(self):
         module = importlib.import_module('multigit_cli')
         self.assertTrue(hasattr(module, '__version__'))
+        self.assertEqual(module.__version__, '0.12.0.dev8')
+
+    def test_cli_requires_current_library_prerelease(self):
+        pyproject = Path(__file__).resolve().parents[1] / 'pyproject.toml'
+        match = re.search(
+            r"""(?m)^\s*["'](multigit-lib[^"']+)["'],?\s*$""",
+            pyproject.read_text(encoding='utf-8'),
+        )
+        if match is None:
+            self.fail("CLI library dependency was not found in pyproject.toml")
+
+        requirement = Requirement(match.group(1))
+        current_version = Version(multigit_lib.__version__)
+        expected_version = Version('1.0.0.dev1')
+        self.assertEqual(current_version, expected_version)
+        self.assertEqual(
+            {
+                (specifier.operator, str(specifier.version))
+                for specifier in requirement.specifier
+            },
+            {('>=', str(expected_version)), ('<', '2')},
+        )
+        self.assertTrue(
+            requirement.specifier.contains(str(expected_version), prereleases=True)
+        )
+        self.assertFalse(
+            requirement.specifier.contains('1.0.0.dev0', prereleases=True)
+        )
 
     def test_cli_entrypoint_is_importable(self):
         module = importlib.import_module('multigit_cli.__main__')

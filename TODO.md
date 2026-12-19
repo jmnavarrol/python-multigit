@@ -8,6 +8,7 @@ Pending actions, general notes, etc. (in no particular order):
 * Add a `--check-version` option (or something like that) that looks for updates.
 * Unit tests: full review and refactoring.
 * Review https://github.com/fboender/multi-git-status for ideas on what `multigit --status` could do.
+* Request adding README's to tests/ directories explaining the scope of each file within.
 
 ## IN PROGRESS
 * Review component unit tests so they verify behavior rather than historical implementation details.

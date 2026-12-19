@@ -22,7 +22,7 @@ classifiers = [
     "License :: OSI Approved :: GNU General Public License v3 (GPLv3)",
 ]
 dependencies = [
-    "multigit-lib>=0.0.2.dev4,<1",
+    "multigit-lib>=1.0.0.dev1,<2",
     "colorama",
     "Cerberus",
     "GitPython",
@@ -40,6 +40,7 @@ multigit = "multigit_cli.__main__:main"
 [project.optional-dependencies]
 development = [
     "hatchling",
+    "packaging",
     "Sphinx",
     "twine",
 ]

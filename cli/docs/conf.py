@@ -3,9 +3,11 @@ import sys
 
 sys.path.insert(0, os.path.abspath('../src'))
 
+from multigit_cli import __version__
+
 project = 'multigit CLI'
 author = 'Jesús M. Navarro'
-release = '0.12.0.dev7'
+release = __version__
 
 extensions = [
     'sphinx.ext.autodoc',

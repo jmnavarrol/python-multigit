@@ -6,7 +6,18 @@ This directory contains the documentation for the independently packaged
 
 This package is built and tested as a standalone CLI component. The library
 boundary remains the separate ``multigit-lib`` distribution, while the root
-legacy package is retained only as compatibility coverage during the migration.
+is a control plane for shared guidance and recursive orchestration; the legacy
+root distribution has been retired.
+
+Package and dependency contract
+-------------------------------
+
+The CLI distribution is named ``multigit`` and imports as ``multigit_cli``;
+it provides the ``multigit`` command. The reusable library distribution is
+``multigit-lib`` and imports as ``multigit_lib``. The current Dev8 source
+versions are ``multigit==0.12.0.dev8`` and ``multigit-lib==1.0.0.dev1``; they
+have not been published to a package index. The CLI source metadata requires
+``multigit-lib>=1.0.0.dev1,<2`` through the installed library interface.
 
 Command entry point
 -------------------

@@ -1,5 +1,10 @@
 # CHANGELOG
 
+## 1.0.0.dev1 (unpublished Dev8 development)
+* Prepared the stable 1.x release line while retaining the `multigit_lib` public import namespace.
+* The Dev8 CLI source requires `multigit-lib>=1.0.0.dev1,<2`; this prerelease has not been published.
+* No library runtime behavior or public API changed.
+
 ## 0.0.2.dev4 (2026-NOV-01)
 * Library API is limited to per-repository Git operations over normalized native configuration objects; config parsing and recursive `subrepos` discovery belong to the CLI.
 * Published to TestPyPI: https://test.pypi.org/project/multigit-lib/0.0.2.dev4/

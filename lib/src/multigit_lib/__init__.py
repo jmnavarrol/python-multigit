@@ -3,7 +3,7 @@
 from importlib import import_module
 from typing import Any
 
-__version__ = "0.0.2.dev4"
+__version__ = "1.0.0.dev1"
 
 __all__ = [
 	"__version__",

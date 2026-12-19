@@ -20,7 +20,7 @@ The general idea is to offer a simple way of managing *"workspaces"* integrating
 ----
 
 ## usage<a name="usage"></a>
-This project [is published to the PyPI index](https://pypi.org/project/multigit/) so, in order to install it you just need to run `pip install multigit`.
+The earlier single-distribution `multigit` release is available on PyPI, but the current split development distributions are not yet published to production PyPI. The CLI distribution is `multigit` (import package `multigit_cli`, command `multigit`); the reusable library is `multigit-lib` (import package `multigit_lib`). See the [CLI component](./cli/README.md) and [library component](./lib/README.md) for current development guidance. `pip install multigit` installs the available PyPI release, not the unpublished Dev8 source version.
 
 *multigit* expects a YAML file named **subrepos** in the current dir (see [example](./example/subrepos)).  Optionally, if there's no *subrepos* file in the current dir **and** the current directory is within a git sandbox, *multigit* will try to find a *subrepos* file at the git sandbox's root.
 

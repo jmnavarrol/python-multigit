@@ -2,7 +2,7 @@
 
 Reusable library component for python-multigit. It owns per-repository Git status and update operations over normalized native configuration objects.
 
-The current development version is `multigit-lib==0.0.2.dev4`. The repository root provides shared guidance and recursive build, test, documentation, and cleanup orchestration. This component owns the library source, tests, documentation, and packaging for `multigit-lib`.
+The current Dev8 source version is `multigit-lib==1.0.0.dev1` (not yet published). The repository root provides shared guidance and recursive build, test, documentation, and cleanup orchestration. This component owns the library source, tests, documentation, and packaging for `multigit-lib`.
 
 **Contents:**<a name="contents"></a>
 1. [usage](#usage)
@@ -19,6 +19,8 @@ The current development version is `multigit-lib==0.0.2.dev4`. The repository ro
 Install `multigit-lib` to use the library independently of the CLI distribution.
 
 The Python import package is `multigit_lib`. The CLI distribution depends on `multigit-lib` through its installed package interface and owns subrepos file discovery, YAML parsing, validation, and recursive traversal. The library accepts normalized native repository configuration and performs per-repository Git operations.
+
+The current Dev8 CLI source metadata requires `multigit-lib>=1.0.0.dev1,<2`. This prerelease dependency contract is not yet available from production PyPI.
 
 <sub>[back to top](#top).</sub>
 
@@ -47,7 +49,7 @@ Component HTML is written under `lib/build/sphinx-doc/html/`. The root docs work
 <sub>[back to top](#top).</sub>
 
 ### publish<a name="publish"></a>
-The latest published TestPyPI version is `multigit-lib==0.0.2.dev4`.
+The latest published TestPyPI version is `multigit-lib==0.0.2.dev4`; the current Dev8 source version `1.0.0.dev1` has not been published.
 
 Published package page: https://test.pypi.org/project/multigit-lib/0.0.2.dev4/
 
