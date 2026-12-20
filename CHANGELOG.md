@@ -3,6 +3,7 @@
 ## Next Release
 * Dev10 final split releases are `multigit-lib==1.0.0.dev3` and `multigit==0.12.0.dev10`, with CLI dependency `multigit-lib>=1.0.0.dev3,<2`.
 * Published to TestPyPI: [multigit-lib 1.0.0.dev3](https://test.pypi.org/project/multigit-lib/1.0.0.dev3/) and [multigit 0.12.0.dev10](https://test.pypi.org/project/multigit/0.12.0.dev10/).
+* Dev10 manual in-the-wild validation is complete and successful.
 * Differences from [previous tag](/../../compare/v0.11.9…main).
 * copilot: AI-related configuration refined.
 * `0.12.0.dev1`: `0.11.9` splitting on cmd and lib components done.

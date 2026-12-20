@@ -47,8 +47,8 @@ Local test scaffolding:
 - Preserve compatibility with the subrepos YAML structure.
 - Do not introduce new test frameworks without clear necessity (current framework is unittest).
 - Do not change the semantics of relative configuration paths.
-- Keep the CLI's `multigit-lib` lower bound equal to the latest library development version and keep `<2`; use `>=1.0,<2` only once stable `1.0.0` is available in the target index.
-- Dev9 implementation uses `multigit-lib==1.0.0.dev2`, `multigit==0.12.0.dev9`, and `multigit-lib>=1.0.0.dev2,<2` unless the user explicitly changes that decision.
+- Dev10 exact-state baseline is `multigit-lib==1.0.0.dev3`, `multigit==0.12.0.dev10`, and CLI dependency `multigit-lib>=1.0.0.dev3,<2`.
+- Dev11 draft proposes stable `multigit-lib==1.0.0`, `multigit==0.12.0`, and CLI dependency `multigit-lib>=1.0.0,<2`; source and package status change only after explicit approval.
 - Distinguish local source versions from published TestPyPI/PyPI releases in current documentation; never describe a version as published before its upload is explicitly authorized and completed.
 - Avoid broad non-functional style-only rewrites.
 - Keep Sphinx documentation as part of the deliverable when a change requires it.
@@ -58,8 +58,9 @@ Local test scaffolding:
 - Do not run publication commands (TestPyPI/PyPI uploads) unless the user explicitly asks for that specific step.
 - When adding or editing Makefile targets, model real source-to-target dependencies (inputs and concrete outputs), not stamp-only shortcuts.
 - Component-level build targets should depend on test and doc targets so packaging happens only after quality gates pass.
-- For Dev10, root `upload-tmp` orchestration provides owner-operated library-before-CLI publication. Define `upload-tmp-lib`, `upload-tmp-cli: upload-tmp-lib`, and `upload-tmp: upload-tmp-cli`, and pre-flight TestPyPI availability of the exact library version before CLI upload.
-- Dev10 is in Stage 6 documentation/release coalescence. AI agents must not execute upload targets or perform remote writes; publication remains owner-operated.
+- Dev10 TestPyPI publication is complete for `multigit-lib==1.0.0.dev3` and `multigit==0.12.0.dev10`.
+- Dev11 will add generic owner-operated library-before-CLI production publication; production `upload` targets remain disabled until the production-promotion gate.
+- Production PyPI, CI/workflows, physical extraction, and remote writes remain out of scope until their separate approved efforts.
 - Temporary artifacts policy: prefer paths already ignored by Git (for example build/ or subpaths under it) for one-off scripts, logs, and generated evidence.
 - If a repository-root temporary directory is needed for tooling compatibility, it must be explicitly gitignored before use.
 
